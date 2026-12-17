@@ -1,0 +1,25 @@
+make: Entering directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/integ'
+rm -f sim_build/integ/results.xml
+rm -f sim_build/integ/results.xml
+COCOTB_TEST_MODULES=test_g24 COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tpu_g24_top TOPLEVEL_LANG=verilog       \
+         sim_build/integ/Vtop  -GR=4 -GC=4 -GCAP_A=4096 -GCAP_W=4096 -GCAP_ACC=2048 -GCAP_O=2048 --x-assign fast --x-initial fast   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/home/arnav-panjla/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797531542
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_g24.g24_chained_matmul_postprocess (1/1)
+                                                            2x2, k=3 MATMUL then ADD_BIAS, RELU, REQUANT (mul=1, shift=0).
+  1481.00ns INFO     cocotb.regression                  test_g24.g24_chained_matmul_postprocess passed
+  1481.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** test_g24.g24_chained_matmul_postprocess   PASS        1481.00           0.00     574529.82  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                          1481.00           0.00     523299.37  **
+                                                        *************************************************************************************************
+- (null):0: Verilog $finish
+make: Leaving directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/integ'

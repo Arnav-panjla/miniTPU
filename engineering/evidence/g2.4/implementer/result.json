@@ -1,0 +1,40 @@
+{
+  "task_id": "TPU-G24-TOP",
+  "project_id": "MiniTPU",
+  "status": "IMPLEMENTED",
+  "claim": "implemented",
+  "simulation_claimed": false,
+  "statement": "IMPLEMENTED is the G2.4 wiring contract, not a verified result and not the 13 by 259 flagship. The flagship waits until a small chained command passes. No simulation, synthesis, timing, or hardware result is claimed. Verilator lint is not that result.",
+  "files": [
+    "rtl/integ/tpu_g24_top.sv",
+    "docs/adr/0007-integration.md"
+  ],
+  "sha256": {
+    "rtl/integ/tpu_g24_top.sv": "30c1bc630dd157fdc524e2cb6b48d35df3dfb64fae4d78df596770b13ee9dae4"
+  },
+  "client2": {
+    "request": "If tpu_vec sp_req_valid is high, scratchpad client 2 is the vector port and compute client 2 sees req_ready 0. Otherwise client 2 is compute client 2 and the vector sees sp_req_ready 0.",
+    "response": "A one-bit owner loaded on the client-2 accept edge steers resp_valid, rdata, error, and resp_ready. The live request valid does not steer the response, because the scratchpad response is visible the cycle after accept, when request valid has already fallen.",
+    "exclusion": "The testbench must not issue a compute command and a vector command at the same time. This top does not add a fifth client."
+  },
+  "lint": {
+    "tool": "Verilator 5.055 devel rev v5.054-621-gdca5d296d",
+    "command": "verilator --lint-only -Wall -Wno-DECLFILENAME -Wno-UNUSEDPARAM -Wno-PROCASSINIT --top-module tpu_g24_top rtl/common/tpu_pkg.sv rtl/mxu/tpu_pe.sv rtl/mxu/tpu_skew.sv rtl/mxu/tpu_mxu.sv rtl/memory/tpu_spad.sv rtl/compute/tpu_tile_loader.sv rtl/compute/tpu_compute.sv rtl/vec/tpu_vec.sv rtl/integ/tpu_g24_top.sv",
+    "exit_code": 1,
+    "warnings": [
+      "UNUSEDSIGNAL rtl/compute/tpu_compute.sv:30 Bits of signal are not used: spad_req_ready[3]",
+      "UNUSEDSIGNAL rtl/compute/tpu_compute.sv:37 Bits of signal are not used: spad_resp_valid[3]",
+      "UNUSEDSIGNAL rtl/compute/tpu_compute.sv:39 Bits of signal are not used: spad_rdata[255:192]",
+      "UNUSEDSIGNAL rtl/compute/tpu_compute.sv:40 Bits of signal are not used: spad_error[3]"
+    ],
+    "note": "All four warnings are unread client-3 inputs inside tpu_compute. That file was not edited. The same four warnings are reported for tpu_g2_top. Rerun with -Wno-UNUSEDSIGNAL exits 0. Lint is not a verification result.",
+    "waived_unusedsignal_exit_code": 0
+  },
+  "refused": [
+    "edits under rtl/compute, rtl/vec, rtl/memory, rtl/ctrl, tests, and STATE",
+    "a fifth scratchpad client",
+    "cocotb",
+    "git commit",
+    "verification or flagship claims"
+  ]
+}
