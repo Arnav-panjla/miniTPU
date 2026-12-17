@@ -36,7 +36,22 @@ G2.3 sequential vector engine accepted on 2026-12-17.
 - Executor and verifier evidence under `engineering/evidence/g2.3/`; both SIGNOFF files record **PASS**.
 - Not synthesis signoff. No hardware validation.
 
+G2.4 small shared-memory chain accepted on 2026-12-17.
+
+- Signed source commit `18b98f4b222ff9440e55bbaa44007eea2c3ab07e576345f8cde5112e35897509`.
+- RTL `rtl/integ/tpu_g24_top.sv` SHA-256: `30c1bc630dd157fdc524e2cb6b48d35df3dfb64fae4d78df596770b13ee9dae4`.
+- **2×2 K=3 MATMUL** then **ADD_BIAS**, **RELU**, **REQUANT**. Seed **20261218**. Elaborated **R=4**, **C=4**.
+- Executor evidence under `engineering/evidence/g2.4/`; SIGNOFF records **PASS** (cocotb 1/1, `g24_chained_matmul_postprocess`).
+- Not the **13×259** flagship workload. Not synthesis signoff. Full **G2** flagship remains open.
+
+G3.1 sequencer accepted on 2026-12-17.
+
+- Signed source commit `05de4859ffe6a536f692a96181e0f6f2b12673153672d404d04b44470db9589f`.
+- RTL `rtl/ctrl/tpu_seq.sv` SHA-256: `95b0b5f61e4d4371148e08f77934379ba66a7ec122ffeafb78b68ba1d58fdedb`.
+- V06 cocotb **10/10 PASS** (`verification/seq`). Directed single-instruction retirement for nine opcodes.
+- `vec_multiplier` and `vec_shift` are **0** until a CSR exists (requant scale deferred). Not synthesis signoff. Next gate is **G3.2 AXI-Lite CSR**.
+
 - No pending candidates or active leases. Vivado is absent. ORFS image is available; execution remains untested.
-- **G2.3** remains accepted at `a3f007c894196b6aa1563494a2f6853bc1dc98ee2158987de720f5f5e1e79a5a`. Full **G2** is **not complete** until an integrated chain passes. Next integration gate is **G2.4**. **G3** is **not started**.
+- Full **G2** is **not complete** until the flagship workload runs. **G3** is started at the sequencer only; **G3.2**, the **13×259** flagship slice, and full **G3** are not approved.
 
 Evidence commits that record verification baselines are not the signed source commits above.
