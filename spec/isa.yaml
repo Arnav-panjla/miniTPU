@@ -1,0 +1,29 @@
+# Flat ISA map for scripts/gen_pkg.py.
+# ponytail: two-level maps only. Use PyYAML if this file grows past that.
+id: 0x4D545055
+abi_version: 0x00010000
+max_k: 256
+cap_a: 32768
+cap_w: 32768
+cap_acc: 16384
+cap_o: 16384
+opcodes:
+  LOAD: 0x01
+  STORE: 0x02
+  MATMUL: 0x10
+  MATMUL_ACC: 0x11
+  ADD_BIAS: 0x20
+  RELU: 0x21
+  REQUANT: 0x22
+  SYNC: 0xFE
+  HALT: 0xFF
+status:
+  OK: 0
+  BAD_OPCODE: 1
+  BAD_FIELD: 2
+  RANGE: 3
+  ALIGN: 4
+  DMA_READ: 5
+  DMA_WRITE: 6
+  TIMEOUT_HOST: 7
+  INTERNAL: 8
