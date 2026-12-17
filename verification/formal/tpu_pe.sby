@@ -13,4 +13,5 @@ read -formal -sv tpu_pe.sv
 prep -top tpu_pe
 
 [files]
-../../rtl/mxu/tpu_pe.sv
+# Path is relative to the MiniTPU repo root (sby cwd when invoked via make formal-pe).
+rtl/mxu/tpu_pe.sv

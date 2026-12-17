@@ -5,7 +5,7 @@ PYTHON := $(PORTFOLIO)/.venv/bin/python
 
 # Keep one Verilator build active even under make -j.
 .NOTPARALLEL:
-.PHONY: smoke gen numeric lint sim-pe sim-1x1 sim-4x4 sim-8x8
+.PHONY: smoke gen numeric lint sim-pe sim-1x1 sim-4x4 sim-8x8 formal-pe
 
 smoke: numeric lint sim-pe sim-1x1 sim-4x4 sim-8x8
 
@@ -29,3 +29,6 @@ sim-4x4:
 
 sim-8x8:
 	$(MAKE) -C $(ROOT)/verification/unit sim SIM=verilator TOPLEVEL=tpu_array G1_DUT=array G1_R=8 G1_C=8 SIM_BUILD=sim_build/r8c8
+
+formal-pe:
+	sby -f verification/formal/tpu_pe.sby
