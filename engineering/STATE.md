@@ -51,7 +51,14 @@ G3.1 sequencer accepted on 2026-12-17.
 - V06 cocotb **10/10 PASS** (`verification/seq`). Directed single-instruction retirement for nine opcodes.
 - `vec_multiplier` and `vec_shift` are **0** until a CSR exists (requant scale deferred). Not synthesis signoff. Next gate is **G3.2 AXI-Lite CSR**.
 
+G3.2 AXI-Lite CSR accepted on 2026-12-18.
+
+- Signed source commit `96e74bcdbefd990ff16cc27f10de8dad4d4d9b96b352a1e5385fe06078fb9cad`.
+- RTL `rtl/ctrl/tpu_csr.sv` SHA-256: `49934c9a6f03090ec29ac1c4ca334fbdbbf6cd11181bf98653edace189c75e7b`.
+- Cocotb **PASS** (`verification/csr`, `test_csr_map_and_rw`). Executor and verifier evidence under `engineering/evidence/g3.2/`; both SIGNOFF files record **PASS**.
+- Not synthesis signoff. Next gate is the **P04 DMA adapter**. **P04** remains read-only.
+
 - No pending candidates or active leases. Vivado is absent. ORFS image is available; execution remains untested.
-- Full **G2** is **not complete** until the flagship workload runs. **G3** is started at the sequencer only; **G3.2**, the **13×259** flagship slice, and full **G3** are not approved.
+- Full **G2** is **not complete** until the flagship workload runs. **G3** is started; **G3.1** and **G3.2** are accepted; the **P04 DMA adapter**, the **13×259** flagship slice, and full **G3** are not approved.
 
 Evidence commits that record verification baselines are not the signed source commits above.
