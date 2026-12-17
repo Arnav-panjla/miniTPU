@@ -1,0 +1,35 @@
+{
+  "task_id": "TPU-G22-COMPUTE",
+  "project_id": "MiniTPU",
+  "status": "IMPLEMENTED",
+  "claim": "implemented",
+  "simulation_claimed": false,
+  "statement": "IMPLEMENTED is not verification. No simulation, synthesis, or hardware result is claimed. Verilator lint is not V04.",
+  "enabled_steps": "k+R+C-2",
+  "files": [
+    "rtl/compute/tpu_tile_loader.sv",
+    "rtl/compute/tpu_compute.sv",
+    "rtl/compute/tpu_g2_top.sv",
+    "docs/adr/0004-compute.md"
+  ],
+  "sha256": {
+    "rtl/compute/tpu_tile_loader.sv": "02834e13fa1cd273ace0b67b542cd62c654956a20cc732501b63a98f55764aa3",
+    "rtl/compute/tpu_compute.sv": "6955a1ad4562f4ae4fb8308188e631bef26db0a6fa6780328489a403e2f56628",
+    "rtl/compute/tpu_g2_top.sv": "8084b497dbbd709494e00ca076e0f8c83a9beff48e6eb8c33d705903acf56535"
+  },
+  "lint": {
+    "tool": "Verilator 5.055 devel rev v5.054-621-gdca5d296d",
+    "command": "verilator --lint-only -Wall -Wno-DECLFILENAME -Wno-UNUSEDPARAM -Wno-PROCASSINIT --top-module tpu_g2_top",
+    "exit_code": 1,
+    "waivers": "DECLFILENAME, UNUSEDPARAM, and PROCASSINIT remain in tpu_pkg.sv and rtl/mxu. UNUSEDSIGNAL remains on the unread client-3 tie-off bits. This lint is not V04.",
+    "is_v04": false
+  },
+  "refused": [
+    "vector unit",
+    "a second skew or dataflow",
+    "edits to tpu_spad, rtl/mxu, model, sw, tests, STATE, CLAIMS, ROADMAP",
+    "clearing ACC memory",
+    "enabled steps beyond k+R+C-2",
+    "verification claims"
+  ]
+}
