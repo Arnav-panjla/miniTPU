@@ -58,7 +58,16 @@ G3.2 AXI-Lite CSR accepted on 2026-12-18.
 - Cocotb **PASS** (`verification/csr`, `test_csr_map_and_rw`). Executor and verifier evidence under `engineering/evidence/g3.2/`; both SIGNOFF files record **PASS**.
 - Not synthesis signoff. Next gate is the **P04 DMA adapter**. **P04** remains read-only.
 
+G3.3 DMA adapter accepted on 2026-12-18.
+
+- Signed source commit `5065aece69c459cc9e92d79ba16322b402b18f836848a22c58f3ff32d0da7081`.
+- RTL `rtl/dma/tpu_dma_adapter.sv` SHA-256: `04c81992186aea0c02273dd0a3177be08432d2648968308ee1a7855c579abab9`.
+- Real **P04** `dma_top` at `335ff7fdedf11b012d2cfaf45dc629209ff6473fe4f8993d890f7183fe25ec57` in `../04-axi-dma-controller`. **P04** sources were not modified.
+- Four directed cases. Sticky errors and mid-transfer faults were not run.
+- Executor and verifier evidence under `engineering/evidence/g3.3/`; both SIGNOFF files record **PASS**.
+- Not synthesis signoff. Next gate is **tpu_top**.
+
 - No pending candidates or active leases. Vivado is absent. ORFS image is available; execution remains untested.
-- Full **G2** is **not complete** until the flagship workload runs. **G3** is started; **G3.1** and **G3.2** are accepted; the **P04 DMA adapter**, the **13×259** flagship slice, and full **G3** are not approved.
+- Full **G2** is **not complete** until the flagship workload runs. **G3** is started; **G3.1**, **G3.2**, and **G3.3** are accepted; **tpu_top**, the **13×259** flagship slice, and full **G3** are not approved.
 
 Evidence commits that record verification baselines are not the signed source commits above.

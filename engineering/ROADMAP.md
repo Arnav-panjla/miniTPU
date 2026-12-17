@@ -5,9 +5,9 @@
 | G0 | contract/package checks passed | Spec copy, tool manifest, ADR-0001, ADR-0002, `spec/isa.yaml`, generated package |
 | G1 | bounded regression accepted at `9486571`; G1.5 re-checked at `1ccd927` | PE, skew, MXU, golden, `K+R+C-2` step count, assembler example, `make smoke`; G1.5 adds simulation assertions and depth-16 PE BMC |
 | G2 | not complete | Scratchpad, loader, accumulate, vector, integration chain. V03–V05, G2.4 executor. **G2.1 scratchpad passed** at `3a13f8a`. **G2.2 loader/compute passed** at `d473ec3` (V04 cocotb 9/9). **G2.3 vector passed** at `a3f007c` (V05 cocotb: bias, ReLU, requant). **G2.4 small shared-memory chain passed** at `18b98f4` (2×2 K=3 MATMUL + postprocess; not the 13×259 flagship). **Flagship workload not run** — G2 remains open. |
-| G3 | started | CSR, sequencer, DMA adapter, top. V06–V09. **G3.1 sequencer passed** at `05de4859` (V06 cocotb 10/10). **G3.2 AXI-Lite CSR passed** at `96e74bc`. **DMA adapter not started.** Full G3 not approved. |
+| G3 | in progress | CSR, sequencer, DMA adapter, top. V06–V09. **G3.1 sequencer passed** at `05de4859` (V06 cocotb 10/10). **G3.2 AXI-Lite CSR passed** at `96e74bc`. **DMA adapter passed** at `5065aec`. **Top not started.** Full G3 not approved. |
 | G4–G8 | not started | Compiler, calibration, synthesis, multi-core, reproduction |
 
 G1 does not instantiate P04. DMA stays at the boundary in ADR-0002.
 
-**G2** is still not complete because the flagship workload has not run. **G3** is started; sequencer and CSR are passed; the DMA adapter is not started.
+**G2** is still not complete because the flagship workload has not run. **G3** is in progress; sequencer, CSR, and DMA adapter are passed; top is not started.
