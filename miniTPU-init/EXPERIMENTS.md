@@ -1,0 +1,31 @@
+# Architecture research and experimentation
+
+## Questions and metric definitions
+Measure end-to-end cycles from accepted START to terminal status, separately MXU active steps, DMA and vector cycles. Useful MACs = sum M*N*K over workload (exclude padding and host ops). Utilization = useful MACs/(R*C*total accelerator cycles); compute-only utilization uses compute window denominator, report separately. Multi-core denominator sum available PE cycles. GOPS = 2*useful_MACs/time_s/1e9; for simulated cycles use explicitly assumed frequency, label projected, not observed. DDR traffic = accepted transfer bytes with masks/padding tracked; distinguish logical tensor bytes, actual data beats, and host copies. Arithmetic intensity = useful ops / measured/modelled DDR bytes. Ideal roofline = min(2*R*C*f, bandwidth*intensity); actual estimate must account latency and overhead. Area/LUT/DSP/BRAM and energy estimates require named tool/method; power not inferred from throughput alone.
+
+## Workload manifest
+Synthetic dense GEMMs: (M,N,K) = (1,64,64),(4,128,128),(8,8,16),(15,17,33),(32,64,128),(128,128,128),(256,256,256),(1,256,1024),(64,256,1024). Small MLP 784→64→10 for batches 1/8/32; synthetic seeded weights first, then permitted dataset/model release with exact hashes and split. Transformer toy shapes S=16/64/128, d=128, FFN=512, batch=1/4; QKV d×3d, FFN d×4d and 4d×d; attention per-head QK^T and AV when supported. Decode-like M=1 with projection K,N=128/512; label synthetic shapes, not actual large-model serving performance. Use fixed seed 20261217, additional seeds 42, 1234, 20260421, 9001; deterministic data and shape manifest. Random data correctness separately from real accuracy. Report model provenance/licensing.
+
+## Preregistered experiments (proposals)
+| ID | Hypothesis | Independent variable | Controls & decisive metric |
+|---|---|---|---|
+| E01 | Larger arrays underutilized at small M | 4,8,16,32 square + 8x16/16x8 | same shapes, frequency, memory model, precision; useful PE util, cycles; 32 model only until synthesized |
+| E02 | OS vs WS advantage depends on reuse | OS vs WS, preloads | equal R,C, capacity/ports, precision, same shape; cycles incl preload, bytes, util; WS only after correct model/RTL gate, model results labeled |
+| E03 | bandwidth constraints dominate some cases | 0.5,1,2,4,8,16 GB/s modeled; latency 0/16/64 cycles | fixed compute, buffer, schedule; cycles, stall fractions, achieved bandwidth |
+| E04 | double buffering can hide DMA latency | serial vs ping-pong | equal total memory capacity case plus separate doubled capacity case; end-to-end cycles, traffic, area |
+| E05 | loop reorder reduces weight/activation traffic | ijk vs ikj/jki where legal | same ACC storage, liveness and numeric results; spill/traffic, cycles |
+| E06 | bank width/count affects feed | bank counts 1/2/4/8/16, conflict policies | same capacity, dataflow, workload; conflict cycles, achievable feed, mapping resources |
+| E07 | tiling improves tails/skinny matrices | fixed vs shape-aware tiles, optional rectangular | same hardware; tail masks, padding, dispatch/packing/latency |
+| E08 | precision reduces traffic and may change area | INT8 vs INT4 (stretch) | separately verify numerical and pack formats, actual MAC mapping; accuracy, bandwidth, PPA; no assumed 2x speedup |
+| E09 | synthesis trades array size vs clock | 4/8/16 or feasible | same device/PDK, flags, memory mapping, workload; LUT/DSP/BRAM or area, WNS, TNS; routed separately |
+| E10 | two cores accelerate batch till shared BW limit | 1/2/4 cores, fixed vs scaled BW | same total workload, clock, precision; speedup, efficiency, latency, arbitration stalls, area; distinguish fixed vs scaled memory |
+| E11 | compiler fusion reduces intermediate bytes | unfused vs eligible bias/ReLU fusion | exact integer ordering and saturation, same workload, same hardware; bytes, instructions, cycles |
+| E12 | host overhead dominates small GEMMs | batch/shape and staging policy | compare emulator/board if available; wall time breakdown, CPU matched baseline with threads/platform; no board claim from emulator |
+
+Each experiment: write research/prereg/E##.md before run: hypothesis, baseline SHA, allowed knobs, workload split, dependent variables, exact command, selection criteria, stop rule, anticipated confounders. Primary comparisons are paired; never select favorable cases alone. Sweep small grid first; then expand only if hypothesis survives. Hold out shapes not used to tune heuristic, e.g. (7,59,113),(31,129,257),(2,192,384). Compare all preregistered cases; retain failures. Deterministic cycles require exact repeats or explain nondeterminism; true wall-time runs >=10 post-warmup repeats, median/p95 with sample count, controlled machine/thread settings. No confidence intervals from deterministic repeated identical model runs.
+
+## Reproducible harness
+Config YAML fields: schema_version, rtl_sha, workload_id, workload_sha256, R,C,Kchunk,dataflow,banks,spad_bytes,acc_bytes,clock_hz,bandwidth_Bps,dma_latency_cycles,burst_bytes,buffering,schedule,seed,backend. Canonical JSON sorted keys, exact units, schema validation, sha256; run id includes tool/dependency SHA. Save raw logs/trace plus compact summaries. P03 framework adapter only after API/license audit.
+CLI targets to implement: make smoke; make test; make run WORKLOAD=... CONFIG=...; make calibrate; make sweep EXP=E01; make report EXP=E01; make synth CONFIG=...; make verify-manifest. These are proposed interface targets, not executable here.
+Output CSV: run_id,experiment,claim_category,commit,backend,workload,M,N,K,R,C,cores,cycles_total,cycles_compute,macs_useful,macs_executed,bytes_ddr_read,bytes_ddr_write,bytes_host_copy,stall_compute,stall_dma,clock_assumed_hz,util_total,util_compute,gops_projected,status,log_sha. Null for not observed; never substitute zeros for missing data.
+Plots: utilization vs shape/array size; roofline using measured/modelled traffic; stacked latency breakdown (nonoverlapping categories only); paired traffic; Pareto latency vs area; scaling speedup vs ideal with fixed/expanded bandwidth separated. Every figure includes category, workload, config, and evidence ID. Research report includes methods, negative results, sensitivity, threats to validity and exact reproduction steps.
