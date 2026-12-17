@@ -1,0 +1,24 @@
+# Reading list and source map
+Use papers for architectural principles and experimental methodology; do not copy proprietary RTL, claim equivalence or transpose published speedups to this design. Pin tool versions and record licenses before dependencies. Paper/reference links include author/publisher/research institution or official project documentation. Links marked “reading lead” require local source/version confirmation before relying on exact behavior.
+
+## Primary papers
+1. Jouppi et al., **In-Datacenter Performance Analysis of a Tensor Processing Unit**, ISCA 2017. [Google Research publication](https://research.google/pubs/in-datacenter-performance-analysis-of-a-tensor-processing-unit/) / [DOI](https://doi.org/10.1145/3079856.3080246). TPU-01: low-precision matrix unit, software-managed memory, balance and latency. Record which characteristics are actually reproduced versus merely inspired.
+2. Jouppi et al., **TPU v4: An Optically Reconfigurable Supercomputer for Machine Learning with Hardware Support for Embeddings**, ISCA 2023. [Author preprint](https://arxiv.org/abs/2304.01433) (reading lead). TPU-05: scaling and interconnect context, not a small-FPGA implementation plan.
+3. Genc et al., **Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration**, DAC 2021. [Berkeley publication](https://bwrc.berkeley.edu/publications/gemmini-enabling-systematic-deep-learning-architecture-evaluation-full-stack) / [DOI](https://doi.org/10.1109/DAC18074.2021.9586216). TPU-01/03/04: co-design, architecture parameters and system effects.
+4. Samajdar et al., **SCALE-Sim: Systolic CNN Accelerator Simulator**, 2018 preprint. [Author preprint](https://arxiv.org/abs/1811.02883). TPU-02: configurable array simulation, mapping, bandwidth.
+5. Parashar et al., **Timeloop: A Systematic Approach to DNN Accelerator Evaluation**, ISPASS 2019. [Project citation page](https://timeloop.csail.mit.edu/citing-timeloop). TPU-02: search/configuration and mapping methodology; Accelergy for separately calibrated energy estimation.
+6. Dao et al., **FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness**, NeurIPS 2022. [Author preprint](https://arxiv.org/abs/2205.14135). TPU-03: tiling and memory traffic; project does not claim FlashAttention hardware.
+7. Vaswani et al., **Attention Is All You Need**, NeurIPS 2017. [Author preprint](https://arxiv.org/abs/1706.03762) (reading lead). Derive QKV/FFN/attention tensor shapes.
+8. Chen et al., **Eyeriss: An Energy-Efficient Reconfigurable Accelerator for Deep Convolutional Neural Networks**, ISSCC 2016 / JSSC 2017 (reading lead). [MIT project](https://eyeriss.mit.edu/). Data reuse and dataflow design.
+9. Williams, Waterman & Patterson, **Roofline: An Insightful Visual Performance Model for Multicore Architectures**, CACM 2009 (reading lead). [DOI](https://doi.org/10.1145/1498765.1498785). Derive roofline using correct units, not a performance guarantee.
+
+## Official project/spec resources (version confirmation required at G0)
+- [Gemmini](https://github.com/ucb-bar/gemmini) — study interfaces and full-stack design; don't import entire accelerator as one's own.
+- [SCALE-Sim](https://github.com/scalesim-project/SCALE-Sim), [Timeloop](https://timeloop.csail.mit.edu/) — cross-check model assumptions; tool outputs not ground truth for our RTL.
+- [Arm AMBA specifications](https://developer.arm.com/Architectures/AMBA) — actual AXI4/AXI4-Lite/AXI4-Stream revisions used by P04; reported IHI 0022H/0051B, revalidate applicability.
+- [MLIR](https://mlir.llvm.org/), [OpenXLA](https://openxla.org/), [StableHLO](https://openxla.org/stablehlo), [ONNX](https://onnx.ai/) — official compiler/IR definitions; restrict to explicitly supported operator subset.
+- [Verilator](https://verilator.org/), [cocotb](https://docs.cocotb.org/), [cocotbext-axi](https://github.com/alexforencich/cocotbext-axi), [Yosys](https://yosyshq.net/yosys/), [OpenROAD](https://theopenroadproject.org/), [OpenROAD-flow-scripts](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts), [OpenSTA](https://github.com/The-OpenROAD-Project/OpenSTA) — verify installed versions and flow/platform support.
+- [Google CFU Playground](https://github.com/google/CFU-Playground) — hardware/software co-design reference; not comparable architecture by default.
+
+## Reading deliverables
+For each chosen paper: one-page note with question, core design principle, assumptions, applicable experiment, baseline and threats to validity. Cite section/figure/page from actual paper before quoting numbers. Prioritize papers 1,3,4,5 and applicable AXI docs before G1; 6,7 before Transformer; 2 before multi-core. Sources 1,3,4,5,6 were checked against public publication/search records for this specification; other links are reading leads, not a complete literature review or validated API contract.
