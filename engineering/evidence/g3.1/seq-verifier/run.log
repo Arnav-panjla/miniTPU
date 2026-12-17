@@ -1,0 +1,52 @@
+make: Entering directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/seq'
+rm -f sim_build/seq/results.xml
+rm -f sim_build/seq/results.xml
+COCOTB_TEST_MODULES=test_seq COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tpu_seq TOPLEVEL_LANG=verilog       \
+         sim_build/seq/Vtop  -GR=8 -GC=8 -GCAP_A=32768 -GCAP_W=32768 -GCAP_ACC=16384 -GCAP_O=16384   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/home/arnav-panjla/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797531644
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_seq.seq_round_trip_halt (1/10)
+                                                            HALT record round-trips through disassemble; single-instruction program completes.
+    41.00ns INFO     cocotb.regression                  test_seq.seq_round_trip_halt passed
+    41.00ns INFO     cocotb.regression                  running test_seq.seq_sync_then_halt (2/10)
+   122.00ns INFO     cocotb.regression                  test_seq.seq_sync_then_halt passed
+   122.00ns INFO     cocotb.regression                  running test_seq.seq_missing_halt (3/10)
+   193.00ns INFO     cocotb.regression                  test_seq.seq_missing_halt passed
+   193.00ns INFO     cocotb.regression                  running test_seq.seq_bad_opcode (4/10)
+   244.00ns INFO     cocotb.regression                  test_seq.seq_bad_opcode passed
+   244.00ns INFO     cocotb.regression                  running test_seq.seq_matmul_op0_retires (5/10)
+   325.00ns INFO     cocotb.regression                  test_seq.seq_matmul_op0_retires passed
+   325.00ns INFO     cocotb.regression                  running test_seq.seq_matmul_acc_op1 (6/10)
+   406.00ns INFO     cocotb.regression                  test_seq.seq_matmul_acc_op1 passed
+   406.00ns INFO     cocotb.regression                  running test_seq.seq_matmul_k_zero_no_cmp_issue (7/10)
+   457.01ns INFO     cocotb.regression                  test_seq.seq_matmul_k_zero_no_cmp_issue passed
+   457.01ns INFO     cocotb.regression                  running test_seq.seq_requant_issues_vec (8/10)
+   538.01ns INFO     cocotb.regression                  test_seq.seq_requant_issues_vec passed
+   538.01ns INFO     cocotb.regression                  running test_seq.seq_load_dma_nbytes (9/10)
+   619.01ns INFO     cocotb.regression                  test_seq.seq_load_dma_nbytes passed
+   619.01ns INFO     cocotb.regression                  running test_seq.seq_dma_status_maps_fault (10/10)
+   680.01ns INFO     cocotb.regression                  test_seq.seq_dma_status_maps_fault passed
+   680.01ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** test_seq.seq_round_trip_halt              PASS          41.00           0.00      88729.42  **
+                                                        ** test_seq.seq_sync_then_halt               PASS          81.00           0.00     356869.07  **
+                                                        ** test_seq.seq_missing_halt                 PASS          71.00           0.00     324965.10  **
+                                                        ** test_seq.seq_bad_opcode                   PASS          51.00           0.00     299037.80  **
+                                                        ** test_seq.seq_matmul_op0_retires           PASS          81.00           0.00     246630.90  **
+                                                        ** test_seq.seq_matmul_acc_op1               PASS          81.00           0.00     340585.13  **
+                                                        ** test_seq.seq_matmul_k_zero_no_cmp_issue   PASS          51.00           0.00     185478.82  **
+                                                        ** test_seq.seq_requant_issues_vec           PASS          81.00           0.00     253056.99  **
+                                                        ** test_seq.seq_load_dma_nbytes              PASS          81.00           0.00     253331.62  **
+                                                        ** test_seq.seq_dma_status_maps_fault        PASS          61.00           0.00     266028.20  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=10 PASS=10 FAIL=0 SKIP=0                         680.01           0.00     166225.48  **
+                                                        *************************************************************************************************
+- (null):0: Verilog $finish
+make: Leaving directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/seq'

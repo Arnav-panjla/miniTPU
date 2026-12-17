@@ -1,0 +1,39 @@
+{
+  "task_id": "TPU-G31-SEQ",
+  "project_id": "MiniTPU",
+  "status": "IMPLEMENTED",
+  "claim": "implemented",
+  "simulation_claimed": false,
+  "statement": "IMPLEMENTED is not verified. No cocotb simulation was run. No simulation, synthesis, timing, coverage, or hardware result is claimed. Verilator lint is not V06.",
+  "files": [
+    "rtl/ctrl/tpu_seq.sv",
+    "docs/adr/0006-sequencer.md"
+  ],
+  "sha256": {
+    "rtl/ctrl/tpu_seq.sv": "95b0b5f61e4d4371148e08f77934379ba66a7ec122ffeafb78b68ba1d58fdedb"
+  },
+  "engines_issued": [
+    "compute cmp_op 0 MATMUL and cmp_op 1 MATMUL_ACC",
+    "vector vec_op 0 ADD_BIAS, 1 RELU, 2 REQUANT",
+    "DMA dma_store 0 LOAD and 1 STORE"
+  ],
+  "checks_before_cmd_valid": [
+    "unknown opcode -> BAD_OPCODE 1",
+    "HALT/SYNC any other field nonzero -> BAD_FIELD 2",
+    "MATMUL flags nonzero -> BAD_FIELD 2; m,n,k outside 1..R, 1..C, 1..256 -> RANGE 3; c_base unaligned -> ALIGN 4; A/W/ACC span outside CAP -> RANGE 3",
+    "vector flags or k nonzero, or RELU y nonzero -> BAD_FIELD 2; m or n outside 1..255 -> RANGE 3; ACC unaligned, or ADD_BIAS bias unaligned -> ALIGN 4; ACC, bias, or O span outside CAP -> RANGE 3",
+    "LOAD/STORE flags[7:2] or k nonzero, or nbytes 0 -> BAD_FIELD 2; local span outside the flag region -> RANGE 3",
+    "PC == latched program_length -> BAD_FIELD 2 and no command"
+  ],
+  "limitations": [
+    "REQUANT x/y follow encode.py (ACC offset, O offset). vec_multiplier and vec_shift are driven 0. There is no CSR scale port.",
+    "A nonzero compute or vector status stops the program with the same 1..8 mapping as DMA, else INTERNAL 8.",
+    "cmp_resp_ready, vec_resp_ready, and dma_resp_ready are sequencer outputs."
+  ],
+  "lint": {
+    "tool": "Verilator 5.055 devel rev v5.054-621-gdca5d296d",
+    "command": "verilator --lint-only -Wall -Wno-UNUSEDPARAM --top-module tpu_seq rtl/common/tpu_pkg.sv rtl/ctrl/tpu_seq.sv",
+    "exit_code": 0,
+    "is_verification": false
+  }
+}
