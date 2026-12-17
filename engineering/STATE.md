@@ -73,9 +73,15 @@ G3.4 integrated accelerator top accepted on 2026-12-18.
 - RTL `rtl/top/tpu_top.sv` SHA-256: `727b4b3a668d1e4fc46b5ade783ba0175ce260282b1f9b944a4e8940821f2825`.
 - One program: bytes **2** and **3**, accumulator **6**, real **P04** DMA. Performance counters are tied to **0**.
 - Cocotb **PASS** (`verification/top`, `test_ddr_load_matmul_1x1`). Executor and verifier evidence under `engineering/evidence/g3.4/`; both SIGNOFF files record **PASS**.
-- Not the **13×259** flagship. Not synthesis signoff. Next open gates are a **tiny MLP lowerer** and a **labeled Yosys estimate**.
+- Not the **13×259** flagship. Not synthesis signoff. Next open gate is a **labeled Yosys estimate**.
+
+G4 tiny MLP lowerer (partial; not full G4).
+
+- Committed at `3eb61d4ff2446f07d0cb54d2b4423ca1dd73b126082a45f9a9f386cc8dad7ec3`.
+- Lowers one **1×1×1** layer to assembler instructions; self-check **PASS** (`engineering/evidence/g4/mlp-verifier/SIGNOFF.md`).
+- The lowered program was **not** executed on RTL. This is **not** an ONNX compiler and **not** a trained model. Calibration and full **G4** are **not** complete.
 
 - No pending candidates or active leases. Vivado is absent. ORFS image is available; execution remains untested.
-- Full **G2** is **not complete** until the flagship workload runs. **G3** is in progress; **G3.1**, **G3.2**, **G3.3**, and **G3.4** are accepted; the **13×259** flagship slice, full **G3**, and synthesis are not approved.
+- Full **G2** is **not complete** until the flagship workload runs. **G3** is in progress; **G3.1**, **G3.2**, **G3.3**, and **G3.4** are accepted; the **13×259** flagship slice, full **G3**, and synthesis are not approved. **G4** is **not complete** (tiny lowerer only).
 
 Evidence commits that record verification baselines are not the signed source commits above.

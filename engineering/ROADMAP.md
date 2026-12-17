@@ -6,8 +6,9 @@
 | G1 | bounded regression accepted at `9486571`; G1.5 re-checked at `1ccd927` | PE, skew, MXU, golden, `K+R+C-2` step count, assembler example, `make smoke`; G1.5 adds simulation assertions and depth-16 PE BMC |
 | G2 | not complete | Scratchpad, loader, accumulate, vector, integration chain. V03–V05, G2.4 executor. **G2.1 scratchpad passed** at `3a13f8a`. **G2.2 loader/compute passed** at `d473ec3` (V04 cocotb 9/9). **G2.3 vector passed** at `a3f007c` (V05 cocotb: bias, ReLU, requant). **G2.4 small shared-memory chain passed** at `18b98f4` (2×2 K=3 MATMUL + postprocess; not the 13×259 flagship). **Flagship workload not run** — G2 remains open. |
 | G3 | in progress | CSR, sequencer, DMA adapter, top. V06–V09. **G3.1 sequencer passed** at `05de4859` (V06 cocotb 10/10). **G3.2 AXI-Lite CSR passed** at `96e74bc`. **DMA adapter passed** at `5065aec`. **G3 top passed** at `2723d54` (one program, DMA load + 1×1 product; not the 13×259 flagship). Full G3 not approved. Synthesis not done. |
-| G4–G8 | not started | Compiler, calibration, synthesis, multi-core, reproduction |
+| G4 | not complete | Compiler, calibration. **Tiny MLP lowerer** committed at `3eb61d4` (one **1×1×1** layer to assembler; self-check PASS; not run on RTL; not ONNX; not a trained model). Full G4 not approved. |
+| G5–G8 | not started | Synthesis, multi-core, reproduction |
 
 G1 does not instantiate P04. DMA stays at the boundary in ADR-0002.
 
-**G2** is still not complete because the flagship workload has not run. **G3** is in progress; sequencer, CSR, DMA adapter, and **G3 top** passed at `2723d54` for that one program; the **13×259** flagship slice and full **G3** are not approved. Synthesis is not done.
+**G2** is still not complete because the flagship workload has not run. **G3** is in progress; sequencer, CSR, DMA adapter, and **G3 top** passed at `2723d54` for that one program; the **13×259** flagship slice and full **G3** are not approved. **G4** is **not complete**; tiny lowerer at `3eb61d4` only. Synthesis is not done.
