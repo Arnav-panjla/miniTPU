@@ -1,0 +1,38 @@
+{
+  "task_id": "TPU-G34-TOP",
+  "project_id": "MiniTPU",
+  "status": "IMPLEMENTED",
+  "claim": "implemented",
+  "simulation_claimed": false,
+  "statement": "IMPLEMENTED is the tpu_top wiring contract, not a verified result and not the 13 by 259 flagship. No cocotb simulation was run. No simulation, synthesis, timing, coverage, or hardware result is claimed. Verilator lint is not verification.",
+  "files": [
+    "rtl/top/tpu_top.sv",
+    "docs/adr/0010-top.md"
+  ],
+  "sha256": {
+    "rtl/top/tpu_top.sv": "727b4b3a668d1e4fc46b5ade783ba0175ce260282b1f9b944a4e8940821f2825"
+  },
+  "client2": {
+    "request": "If tpu_dma_adapter sp_req_valid is high, scratchpad client 2 is the adapter. Else if tpu_vec sp_req_valid is high, client 2 is the vector engine. Else client 2 is compute client 2. req_ready returns only to that master.",
+    "response": "A two-bit owner loaded on the client-2 accept edge steers resp_valid, rdata, error, and resp_ready. Encode 0 is compute, 1 is vector, 2 is DMA. The live request valid does not steer the response. The scratchpad does not accept client 2 again while that response is pending.",
+    "overlap": "tpu_seq does not overlap compute, vector, and DMA. If more than one client-2 request valid is high anyway, the scratchpad sees DMA, then vector, then compute. No fifth client."
+  },
+  "requant": "Sequencer vec_op 2 drives tpu_vec multiplier {1'b0, csr req_mult[30:0]} and shift {26'd0, csr req_shift[5:0]}. Any other vec_op drives both 0. Sequencer vec_multiplier and vec_shift are not connected to tpu_vec.",
+  "ctr_inc": "Tied to 0. The nine CSR counters do not count. Scratchpad conflict, wait, and bank-conflict counters are not ports of tpu_top.",
+  "lint": {
+    "tool": "Verilator 5.055 devel rev v5.054-621-gdca5d296d (mod)",
+    "command": "/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/bin/verilator --lint-only -Wall -Wno-UNUSEDPARAM -Wno-DECLFILENAME --top-module tpu_top rtl/common/tpu_pkg.sv rtl/mxu/tpu_pe.sv rtl/mxu/tpu_skew.sv rtl/mxu/tpu_mxu.sv rtl/memory/tpu_spad.sv rtl/compute/tpu_tile_loader.sv rtl/compute/tpu_compute.sv rtl/vec/tpu_vec.sv rtl/ctrl/tpu_seq.sv rtl/ctrl/tpu_csr.sv rtl/dma/tpu_dma_adapter.sv ../04-axi-dma-controller/rtl/fifo/sync_fifo.sv ../04-axi-dma-controller/rtl/control/axi_lite_ctrl.sv ../04-axi-dma-controller/rtl/mm2s/mm2s_engine.sv ../04-axi-dma-controller/rtl/s2mm/s2mm_engine.sv ../04-axi-dma-controller/rtl/dma/dma_top.sv rtl/top/tpu_top.sv",
+    "exit_code": 1,
+    "error_text": "Exiting due to 35 warning(s). None cite rtl/top/tpu_top.sv. TIMESCALEMOD is on modules without a timescale. GENUNNAMED is in the pinned P04 sources. UNUSEDSIGNAL is the four unread tpu_compute client-3 inputs plus P04 signals. PROCASSINIT is in rtl/mxu/tpu_skew.sv, rtl/mxu/tpu_mxu.sv, and rtl/mxu/tpu_pe.sv.",
+    "waived_command": "/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/bin/verilator --lint-only -Wall -Wno-UNUSEDPARAM -Wno-DECLFILENAME -Wno-TIMESCALEMOD -Wno-GENUNNAMED -Wno-UNUSEDSIGNAL -Wno-PROCASSINIT --top-module tpu_top rtl/common/tpu_pkg.sv rtl/mxu/tpu_pe.sv rtl/mxu/tpu_skew.sv rtl/mxu/tpu_mxu.sv rtl/memory/tpu_spad.sv rtl/compute/tpu_tile_loader.sv rtl/compute/tpu_compute.sv rtl/vec/tpu_vec.sv rtl/ctrl/tpu_seq.sv rtl/ctrl/tpu_csr.sv rtl/dma/tpu_dma_adapter.sv ../04-axi-dma-controller/rtl/fifo/sync_fifo.sv ../04-axi-dma-controller/rtl/control/axi_lite_ctrl.sv ../04-axi-dma-controller/rtl/mm2s/mm2s_engine.sv ../04-axi-dma-controller/rtl/s2mm/s2mm_engine.sv ../04-axi-dma-controller/rtl/dma/dma_top.sv rtl/top/tpu_top.sv",
+    "waived_exit_code": 0,
+    "is_verification": false
+  },
+  "refused": [
+    "edits to rtl/ctrl/tpu_seq.sv, rtl/ctrl/tpu_csr.sv, rtl/dma/tpu_dma_adapter.sv, rtl/compute, rtl/vec, rtl/memory, and 04-axi-dma-controller",
+    "commit",
+    "cocotb",
+    "a fifth scratchpad client",
+    "a verification or 13 by 259 flagship claim"
+  ]
+}
