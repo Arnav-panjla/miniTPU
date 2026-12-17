@@ -81,7 +81,14 @@ G4 tiny MLP lowerer (partial; not full G4).
 - Lowers one **1×1×1** layer to assembler instructions; self-check **PASS** (`engineering/evidence/g4/mlp-verifier/SIGNOFF.md`).
 - The lowered program was **not** executed on RTL. This is **not** an ONNX compiler and **not** a trained model. Calibration and full **G4** are **not** complete.
 
+G5 Yosys estimate (partial; not full G5).
+
+- Generic Yosys synthesis of `tpu_top` exited **0** (`engineering/evidence/g5/yosys/stat.txt`, `SIGNOFF.md` **PASS**).
+- Elaboration used **R=8**, **C=8**, **CAP_A=256**, **CAP_W=256**, **CAP_ACC=128**, **CAP_O=128** — reduced scratchpad capacities, **not** the 32 KiB defaults.
+- Yosys printed **591540** generic cells for `tpu_top` in the final `stat` pass. This is **not** block-RAM evidence, **not** timing, **not** place-and-route, and **not** Vivado.
+- Transformer projection, host-fallback experiments, and the **13×259** flagship were **not** run. Full **G5** is **not** complete.
+
 - No pending candidates or active leases. Vivado is absent. ORFS image is available; execution remains untested.
-- Full **G2** is **not complete** until the flagship workload runs. **G3** is in progress; **G3.1**, **G3.2**, **G3.3**, and **G3.4** are accepted; the **13×259** flagship slice, full **G3**, and synthesis are not approved. **G4** is **not complete** (tiny lowerer only).
+- Full **G2** is **not complete** until the flagship workload runs. **G3** is in progress; **G3.1**, **G3.2**, **G3.3**, and **G3.4** are accepted; the **13×259** flagship slice, full **G3**, and place-and-route are not approved. **G4** is **not complete** (tiny lowerer only). **G5** is **not complete** (reduced-capacity Yosys estimate only).
 
 Evidence commits that record verification baselines are not the signed source commits above.

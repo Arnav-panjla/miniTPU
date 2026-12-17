@@ -1,0 +1,23 @@
+read_slang --top tpu_top \
+  -G R=8 -G C=8 \
+  -G CAP_A=256 -G CAP_W=256 -G CAP_ACC=128 -G CAP_O=128 \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/rtl/common/tpu_pkg.sv \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/rtl/mxu/tpu_pe.sv \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/rtl/mxu/tpu_skew.sv \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/rtl/mxu/tpu_mxu.sv \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/rtl/memory/tpu_spad.sv \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/rtl/compute/tpu_tile_loader.sv \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/rtl/compute/tpu_compute.sv \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/rtl/vec/tpu_vec.sv \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/rtl/ctrl/tpu_seq.sv \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/rtl/ctrl/tpu_csr.sv \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/rtl/dma/tpu_dma_adapter.sv \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/04-axi-dma-controller/rtl/fifo/sync_fifo.sv \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/04-axi-dma-controller/rtl/control/axi_lite_ctrl.sv \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/04-axi-dma-controller/rtl/mm2s/mm2s_engine.sv \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/04-axi-dma-controller/rtl/s2mm/s2mm_engine.sv \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/04-axi-dma-controller/rtl/dma/dma_top.sv \
+  /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/rtl/top/tpu_top.sv
+hierarchy -check -top tpu_top
+synth -top tpu_top
+stat

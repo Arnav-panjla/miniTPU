@@ -1,0 +1,39 @@
+command: export PATH="/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/bin:$PATH"; yosys -l /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/engineering/evidence/g5/yosys/yosys.log /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/engineering/evidence/g5/yosys/synth.ys
+
+exit_code: 0
+
+parameters: R=8 C=8 CAP_A=256 CAP_W=256 CAP_ACC=128 CAP_O=128 (read_slang -G on tpu_top); dma_top READ_IMPL=0 WRITE_IMPL=0 (RTL default via tpu_dma_adapter)
+
+stat (Yosys printed, final stat pass after synth -top tpu_top):
+
+=== tpu_top ===
+
+       +----------Local Count, excluding submodules.
+       | 
+  498793 wires
+  653317 wire bits
+    3209 public wires
+  105149 public wire bits
+      63 ports
+     581 port bits
+  591540 cells
+   26322   $_ANDNOT_
+  100294   $_AND_
+   41096   $_DFFE_PP_
+      45   $_DFF_P_
+  141245   $_MUX_
+  144588   $_NAND_
+    6381   $_NOR_
+    3154   $_NOT_
+   16863   $_ORNOT_
+   48739   $_OR_
+   33246   $_SDFFCE_PN0P_
+      18   $_SDFFCE_PP0P_
+     132   $_SDFFE_PN0N_
+    1970   $_SDFFE_PN0P_
+       1   $_SDFFE_PN1P_
+    3175   $_SDFFE_PP0P_
+     379   $_SDFF_PN0_
+       7   $_SDFF_PP0_
+    6591   $_XNOR_
+   17294   $_XOR_
