@@ -1,0 +1,9 @@
+# Independent verifier PASS
+
+Signed by Codex agent /root/verifier for commit 9486571106f193c55e5b9b5ee96b23994b87216c, tree d7f641a4df5fc9f0dfb8810d18416bcbfa2d5bba. I authored no candidate implementation or acceptance tests. Source manifests before and after match the executor manifest, SHA-256 c5f2fead81072a4e55e64b06f48c837a55c52d2d4c49d24d6a8c25a87c6c8378.
+
+Reviewed the candidate diff, ADR-0001, encoder limits, generated package and test behavior. Independently authored probe.py passed 10,000 boundary-biased encoder cases with seed 7919. Numeric checks and package-inclusive lint passed. Fresh independent PE simulation passed all 65,536 signed multiplication pairs with cumulative sums and forwarding checks, followed by clear while stalled. Fresh 8x8 simulation passed the candidate suite including 100 randomized tiles across seeds 20261217 through 20261221, per-step accumulator checks, tails, stalls and active-pipeline reset/clear. Executor XML and signoff separately cover PE, 1x1, 4x4 and 8x8. Logs, XML, versions, timestamps and command exit codes are retained here. Independent test sources are checksummed with this evidence.
+
+The dry-run parallel make probe exited 2 because recursive make attempted to enter an uncreated build directory while generation was suppressed by -n. This diagnostic failure is retained in check-2.log and commands.json. It does not invalidate the successful actual builds. Static review confirms .NOTPARALLEL and distinct result paths. Separate concurrent top-level make invocations remain outside this serialization guarantee.
+
+Verdict applies to bounded G1 software and RTL_SIM regression acceptance. It is not formal proof, hardware timing, synthesis, G2 functionality or complete internal-state coverage. The verifier is a separate agent of the same model family. No experiment or performance claim is made.

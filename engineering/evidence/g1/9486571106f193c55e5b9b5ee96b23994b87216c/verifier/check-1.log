@@ -1,0 +1,6 @@
+/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/bin/python /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/unit/test_numeric.py
+numeric ok
+verilator --lint-only --top-module tpu_array rtl/common/tpu_pkg.sv rtl/mxu/*.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-621-gdca5d296d (mod)
+- Verilator: Built from 0.112 MB sources in 7 modules, into 0.120 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 0.025 s (elab=0.004, cvt=0.015, bld=0.000); cpu 0.025 s on 1 threads; allocated 22.508 MB

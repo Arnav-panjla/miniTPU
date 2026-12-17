@@ -1,0 +1,19 @@
+9486571106f193c55e5b9b5ee96b23994b87216c
+d7f641a4df5fc9f0dfb8810d18416bcbfa2d5bba
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  -
+.agents/
+.aws/
+.codex/
+engineering/evidence/
+miniTPU-init/
+Linux 7.3.8-zen1-1-zen x86_64
+Python 3.13.18
+2.1.0
+Verilator 5.055 devel rev v5.054-621-gdca5d296d (mod)
+GNU Make 4.4.1
+g++ (GCC) 16.2.1 20260810
+RTL_SIM; no physical corner or hardware clock. Testbench clock and seed derivations in test_mxu.py. Random GEMM seeds 20261217..20261221.
+PYTHONDONTWRITEBYTECODE=1 COCOTB_RANDOM_SEED=20261217 timeout 600 make -j1 smoke
+2026-12-17T13:28:57Z
+2026-12-17T13:29:52Z
+exit 0
