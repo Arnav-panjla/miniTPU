@@ -1,0 +1,145 @@
+/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/bin/python /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/unit/test_numeric.py
+numeric ok
+verilator --lint-only --top-module tpu_array rtl/common/tpu_pkg.sv rtl/mxu/*.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-621-gdca5d296d (mod)
+- Verilator: Built from 0.119 MB sources in 7 modules, into 0.190 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 0.033 s (elab=0.005, cvt=0.023, bld=0.000); cpu 0.033 s on 1 threads; allocated 25.426 MB
+make -C /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/unit sim SIM=verilator TOPLEVEL=tpu_pe G1_DUT=pe SIM_BUILD=sim_build/pe
+make[1]: Entering directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/unit'
+rm -f sim_build/pe/results.xml
+rm -f sim_build/pe/results.xml
+COCOTB_TEST_MODULES=test_mxu COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tpu_pe TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=20261217      \
+         sim_build/pe/Vtop     
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/home/arnav-panjla/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 20261217
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_mxu.test_pe (1/4)
+2621601.00ns INFO     cocotb.regression                  test_mxu.test_pe passed
+2621601.00ns INFO     cocotb.regression                  skipping test_mxu.test_1x1 (2/4)
+2621601.00ns INFO     cocotb.regression                  skipping test_mxu.test_4x4 (3/4)
+2621601.00ns INFO     cocotb.regression                  skipping test_mxu.test_8x8 (4/4)
+2621601.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_mxu.test_pe               PASS     2621601.00           1.00    2623479.81  **
+                                                        ** test_mxu.test_1x1              SKIP           0.00           0.00          -.--  **
+                                                        ** test_mxu.test_4x4              SKIP           0.00           0.00          -.--  **
+                                                        ** test_mxu.test_8x8              SKIP           0.00           0.00          -.--  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=1 FAIL=0 SKIP=3            2621601.00           1.00    2622100.82  **
+                                                        **************************************************************************************
+- (null):0: Verilog $finish
+make[1]: Leaving directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/unit'
+make -C /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/unit sim SIM=verilator TOPLEVEL=tpu_array G1_DUT=array G1_R=1 G1_C=1 SIM_BUILD=sim_build/r1c1
+make[1]: Entering directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/unit'
+rm -f sim_build/r1c1/results.xml
+rm -f sim_build/r1c1/results.xml
+COCOTB_TEST_MODULES=test_mxu COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tpu_array TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=20261217      \
+         sim_build/r1c1/Vtop  -GR=1 -GC=1   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/home/arnav-panjla/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 20261217
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  skipping test_mxu.test_pe (1/4)
+     0.00ns INFO     cocotb.regression                  running test_mxu.test_1x1 (2/4)
+  2911.00ns INFO     cocotb.tpu_array                   R=1 C=1 seed=20261217 cases=20
+ 40821.00ns INFO     cocotb.tpu_array                   R=1 C=1 seed=20261218 cases=20
+ 80471.00ns INFO     cocotb.tpu_array                   R=1 C=1 seed=20261219 cases=20
+112341.00ns INFO     cocotb.tpu_array                   R=1 C=1 seed=20261220 cases=20
+147871.00ns INFO     cocotb.tpu_array                   R=1 C=1 seed=20261221 cases=20
+182741.00ns INFO     cocotb.regression                  test_mxu.test_1x1 passed
+182741.00ns INFO     cocotb.regression                  skipping test_mxu.test_4x4 (3/4)
+182741.00ns INFO     cocotb.regression                  skipping test_mxu.test_8x8 (4/4)
+182741.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_mxu.test_pe               SKIP           0.00           0.00          -.--  **
+                                                        ** test_mxu.test_1x1              PASS      182741.00           0.32     573664.16  **
+                                                        ** test_mxu.test_4x4              SKIP           0.00           0.00          -.--  **
+                                                        ** test_mxu.test_8x8              SKIP           0.00           0.00          -.--  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=1 FAIL=0 SKIP=3             182741.00           0.32     572858.45  **
+                                                        **************************************************************************************
+- (null):0: Verilog $finish
+make[1]: Leaving directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/unit'
+make -C /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/unit sim SIM=verilator TOPLEVEL=tpu_array G1_DUT=array G1_R=4 G1_C=4 SIM_BUILD=sim_build/r4c4
+make[1]: Entering directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/unit'
+rm -f sim_build/r4c4/results.xml
+rm -f sim_build/r4c4/results.xml
+COCOTB_TEST_MODULES=test_mxu COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tpu_array TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=20261217      \
+         sim_build/r4c4/Vtop  -GR=4 -GC=4   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/home/arnav-panjla/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 20261217
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  skipping test_mxu.test_pe (1/4)
+     0.00ns INFO     cocotb.regression                  skipping test_mxu.test_1x1 (2/4)
+     0.00ns INFO     cocotb.regression                  running test_mxu.test_4x4 (3/4)
+  3801.00ns INFO     cocotb.tpu_array                   R=4 C=4 seed=20261217 cases=20
+ 42401.00ns INFO     cocotb.tpu_array                   R=4 C=4 seed=20261218 cases=20
+ 77901.00ns INFO     cocotb.tpu_array                   R=4 C=4 seed=20261219 cases=20
+114031.00ns INFO     cocotb.tpu_array                   R=4 C=4 seed=20261220 cases=20
+155031.00ns INFO     cocotb.tpu_array                   R=4 C=4 seed=20261221 cases=20
+200671.00ns INFO     cocotb.regression                  test_mxu.test_4x4 passed
+200671.00ns INFO     cocotb.regression                  skipping test_mxu.test_8x8 (4/4)
+200671.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_mxu.test_pe               SKIP           0.00           0.00          -.--  **
+                                                        ** test_mxu.test_1x1              SKIP           0.00           0.00          -.--  **
+                                                        ** test_mxu.test_4x4              PASS      200671.00           0.57     355148.58  **
+                                                        ** test_mxu.test_8x8              SKIP           0.00           0.00          -.--  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=1 FAIL=0 SKIP=3             200671.00           0.57     354888.34  **
+                                                        **************************************************************************************
+- (null):0: Verilog $finish
+make[1]: Leaving directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/unit'
+make -C /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/unit sim SIM=verilator TOPLEVEL=tpu_array G1_DUT=array G1_R=8 G1_C=8 SIM_BUILD=sim_build/r8c8
+make[1]: Entering directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/unit'
+rm -f sim_build/r8c8/results.xml
+rm -f sim_build/r8c8/results.xml
+COCOTB_TEST_MODULES=test_mxu COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tpu_array TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=20261217      \
+         sim_build/r8c8/Vtop  -GR=8 -GC=8   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/home/arnav-panjla/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 20261217
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  skipping test_mxu.test_pe (1/4)
+     0.00ns INFO     cocotb.regression                  skipping test_mxu.test_1x1 (2/4)
+     0.00ns INFO     cocotb.regression                  skipping test_mxu.test_4x4 (3/4)
+     0.00ns INFO     cocotb.regression                  running test_mxu.test_8x8 (4/4)
+  4841.00ns INFO     cocotb.tpu_array                   R=8 C=8 seed=20261217 cases=20
+ 40771.00ns INFO     cocotb.tpu_array                   R=8 C=8 seed=20261218 cases=20
+ 87681.00ns INFO     cocotb.tpu_array                   R=8 C=8 seed=20261219 cases=20
+117051.00ns INFO     cocotb.tpu_array                   R=8 C=8 seed=20261220 cases=20
+155621.00ns INFO     cocotb.tpu_array                   R=8 C=8 seed=20261221 cases=20
+194411.00ns INFO     cocotb.regression                  test_mxu.test_8x8 passed
+194411.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_mxu.test_pe               SKIP           0.00           0.00          -.--  **
+                                                        ** test_mxu.test_1x1              SKIP           0.00           0.00          -.--  **
+                                                        ** test_mxu.test_4x4              SKIP           0.00           0.00          -.--  **
+                                                        ** test_mxu.test_8x8              PASS      194411.00           0.96     202503.42  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=1 FAIL=0 SKIP=3             194411.00           0.96     202420.74  **
+                                                        **************************************************************************************
+- (null):0: Verilog $finish
+make[1]: Leaving directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/unit'

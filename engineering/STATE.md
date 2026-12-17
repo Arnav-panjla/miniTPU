@@ -1,14 +1,16 @@
 # State
 
-G1 bounded regression acceptance passed on 2026-12-17.
+G1.5 verification baseline accepted on 2026-12-17.
 
-- Verified source commit `9486571106f193c55e5b9b5ee96b23994b87216c`.
-- Executor `/root/evidence` and separate verifier `/root/verifier` signed this same commit under `engineering/evidence/g1/9486571106f193c55e5b9b5ee96b23994b87216c`.
-- Both source manifests have SHA-256 `c5f2fead81072a4e55e64b06f48c837a55c52d2d4c49d24d6a8c25a87c6c8378`.
-- Fresh `make smoke` passed numeric checks, package-inclusive lint and PE/1x1/4x4/8x8 simulations. Each array ran 100 randomized tiles across seeds 20261217–20261221 plus directed cases. Exact directed seeds and fixtures are in the hashed test source.
-- Independent verification passed 10,000 encoder boundary cases, all 65,536 RTL PE products and a fresh 8x8 run.
-- Verifier authored none of the candidate changes. Agents used the same model family. Acceptance is bounded simulation coverage, without formal proof or complete internal-state observation.
-- No pending candidates or active leases. No synthesis or hardware measurements. Vivado is absent. ORFS image is available, execution remains untested. Recheck resources before EDA runs.
-- Next programme milestone is G2 scratchpad banking/read contract, loader, accumulation and vector V03–V05. Current implementation remains G0/G1.
+- Signed source commit `1ccd9273eda7970389d22eca52b024d0f9ac6e8ca89f994d0244d9415f7f14d1`, tree `a67658830bb9e4352d4d59e38de1a02cca9e079f8a1259790a89f9f2058c42e8`.
+- Executor and independent verifier evidence under `engineering/evidence/g1.5/1ccd9273eda7970389d22eca52b024d0f9ac6e8ca89f994d0244d9415f7f14d1/`; both SIGNOFF files record **PASS**.
+- Source manifest SHA-256 (tracked sources, excluding `.agents/`, `.aws/`, `.codex/`, `engineering/evidence/`, `miniTPU-init/`): `67cd708c50cb83849d3ded8c705cfd2efd72d83f9aad2322ecb73f630d7e79d7`.
+- `make smoke` and `make formal-pe` exit 0. Formal run ends with SymbiYosys **DONE (PASS, rc=0)**: bounded BMC depth **16**, engine **smtbmc z3**, module **`tpu_pe` only**. Skew and array contract checks remain Verilator simulation assertions in smoke, not formal properties.
+- Acceptance is bounded simulation regression plus depth-16 PE BMC, not unbounded proof and not complete internal-state observation. No synthesis signoff and no hardware validation.
+- Historical G1 evidence remains keyed by `9486571106f193c55e5b9b5ee96b23994b87216c` under `engineering/evidence/g1/`; that commit object is absent from this git database (see `engineering/evidence/g1/TRACE.md`). G1.5 does not replace that directory.
+- Superseded formal-path failure evidence is retained at `engineering/evidence/g1.5/7aada623483e6a4b855ddde39d07facb78da7ead6ebbee901745ea643ee36e3a/executor/` (SymbiYosys could not copy RTL because `[files]` paths resolved from the repo root).
+- Untracked `rtl/memory/tpu_spad.sv` is a draft only; it is **not** accepted and is **not** part of the signed commit.
+- No pending candidates or active leases. Vivado is absent. ORFS image is available; execution remains untested.
+- Next programme milestone is **G2.1 banked scratchpad**. Full G2 (loader, accumulation, vector V03–V05) is **not started**.
 
-The documentation integration commit adds evidence and state only. Claims reference the tested source commit above.
+Evidence commits that record verification baselines are not the signed source commit above.

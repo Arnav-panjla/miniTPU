@@ -1,0 +1,27 @@
+{
+  "commit": "7aada623483e6a4b855ddde39d07facb78da7ead6ebbee901745ea643ee36e3a",
+  "tree": "8af682eef83a8c6c04e431d853ac872f92783056b6d858426090f3b19336ecce",
+  "source_manifest_digest": "4120f52d43302c4e1527dce17459e9657e90eec2374bc8b6f06a1828a810330d",
+  "historical_source_manifest_digest_note": "Differs from engineering/STATE.md value c5f2fead81072a4e55e64b06f48c837a55c52d2d4c49d24d6a8c25a87c6c8378 because AGENTS.md and MXU RTL changed.",
+  "utc_start": "2026-12-17T16:37:20Z",
+  "utc_end": "2026-12-17T16:37:25Z",
+  "tools": {
+    "python": "Python 3.13.18",
+    "verilator": "Verilator 5.055 devel rev v5.054-621-gdca5d296d (mod)",
+    "sby": "SBY v0.71-7-gb21f778",
+    "yosys": "Yosys 0.71+245 (git sha1 db1aa28dd, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "make": "GNU Make 4.4.1"
+  },
+  "commands": [
+    {
+      "cmd": "PYTHONDONTWRITEBYTECODE=1 COCOTB_RANDOM_SEED=20261217 make -j1 smoke",
+      "exit_code": 0,
+      "log": "smoke.log"
+    },
+    {
+      "cmd": "sby -f verification/formal/tpu_pe.sby",
+      "exit_code": 1,
+      "log": "sby.log"
+    }
+  ]
+}

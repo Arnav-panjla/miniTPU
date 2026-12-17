@@ -1,0 +1,51 @@
+SBY 22:05:32 [tpu_pe] Removing directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/formal/tpu_pe'.
+SBY 22:05:32 [tpu_pe] Copy '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/formal/../../rtl/mxu/tpu_pe.sv' to '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/formal/tpu_pe/src/tpu_pe.sv'.
+SBY 22:05:32 [tpu_pe] engine_0: smtbmc z3
+SBY 22:05:32 [tpu_pe] base: starting process "cd tpu_pe/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 22:05:32 [tpu_pe] base: finished (returncode=0)
+SBY 22:05:32 [tpu_pe] prep: starting process "cd tpu_pe/model; yosys -ql design_prep.log design_prep.ys"
+SBY 22:05:32 [tpu_pe] prep: finished (returncode=0)
+SBY 22:05:32 [tpu_pe] smt2: starting process "cd tpu_pe/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 22:05:32 [tpu_pe] smt2: finished (returncode=0)
+SBY 22:05:32 [tpu_pe] engine_0: starting process "cd tpu_pe; yosys-smtbmc -s z3 --presat --noprogress -t 16  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Solver: z3
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assumptions in step 14..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assertions in step 14..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assumptions in step 15..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Checking assertions in step 15..
+SBY 22:05:32 [tpu_pe] engine_0: ##   0:00:00  Status: passed
+SBY 22:05:32 [tpu_pe] engine_0: finished (returncode=0)
+SBY 22:05:32 [tpu_pe] engine_0: Status returned by engine: pass
+SBY 22:05:32 [tpu_pe] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 22:05:32 [tpu_pe] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 22:05:32 [tpu_pe] summary: engine_0 (smtbmc z3) returned pass
+SBY 22:05:32 [tpu_pe] summary: engine_0 did not produce any traces
+SBY 22:05:32 [tpu_pe] DONE (PASS, rc=0)

@@ -1,0 +1,35 @@
+# Verifier command log (UTC)
+
+repo_root=/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu
+candidate_HEAD=1ccd9273eda7970389d22eca52b024d0f9ac6e8ca89f994d0244d9415f7f14d1
+candidate_tree=a67658830bb9e4352d4d59e38de1a02cca9e079f8a1259790a89f9f2058c42e8
+executor_manifest_digest=67cd708c50cb83849d3ded8c705cfd2efd72d83f9aad2322ecb73f630d7e79d7
+
+## manifest (before runs)
+method: git ls-files, exclude .agents/ .aws/ .codex/ engineering/evidence/ miniTPU-init/
+manifest_digest_before=67cd708c50cb83849d3ded8c705cfd2efd72d83f9aad2322ecb73f630d7e79d7
+
+## smoke
+start=2026-12-17T16:39:17Z
+cmd: PYTHONDONTWRITEBYTECODE=1 COCOTB_RANDOM_SEED=20261217 make -j1 smoke
+exit=0
+end=2026-12-17T16:39:23Z
+log=smoke.log
+
+## formal-pe
+start=2026-12-17T16:39:25Z
+cmd: make -j1 formal-pe
+exit=0
+end=2026-12-17T16:39:25Z
+log=formal-pe.log
+formal_line: DONE (PASS, rc=0)
+
+## manifest (after runs)
+manifest_digest_after=67cd708c50cb83849d3ded8c705cfd2efd72d83f9aad2322ecb73f630d7e79d7
+
+## tool versions (Makefile PATH: .venv + .tools/oss-cad-suite)
+SBY v0.71-7-gb21f778
+Verilator 5.055 devel rev v5.054-621-gdca5d296d (mod)
+Yosys 0.71+245 (git sha1 db1aa28dd)
+Python 3.13.8 (.venv, from smoke cocotb log)
+cocotb 2.1.0

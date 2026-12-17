@@ -1,0 +1,34 @@
+{
+  "task_id": "TPU-G15-ASSERT",
+  "status": "PASS",
+  "files": [
+    "rtl/mxu/tpu_pe.sv",
+    "rtl/mxu/tpu_skew.sv",
+    "rtl/mxu/tpu_mxu.sv",
+    "verification/formal/tpu_pe.sby",
+    "engineering/evidence/g1.5/implementer/tpu_pe_sby.log"
+  ],
+  "sha256": {
+    "rtl/mxu/tpu_pe.sv": "2503825309850d4e97f74984d004c60860476b58247773a0440bda2b2947c3d2",
+    "rtl/mxu/tpu_skew.sv": "0ba011955f3337f545e4626f137c9e66e42f2816469a765c3e323a56ba393407",
+    "rtl/mxu/tpu_mxu.sv": "e3d5f7b77ed512d88a1437bc95ac09b494f223dee5606ac9db393347bcf1d516",
+    "verification/formal/tpu_pe.sby": "aa5e3772b369173f2d422e43bd1a77afeadac65972e08e51ada96cde8e8fb5d7",
+    "engineering/evidence/g1.5/implementer/tpu_pe_sby.log": "b2d9b199881fe3b07a4779acb127d9efc6ade3fe7123f109fae293380e6dfba3"
+  },
+  "sby_status": "PASS",
+  "sby_depth": 16,
+  "sby_engine": "smtbmc z3",
+  "smoke_exit_code": 0,
+  "tool_versions": {
+    "verilator": "Verilator 5.055 devel rev v5.054-621-gdca5d296d (mod)",
+    "sby": "SBY v0.71-7-gb21f778",
+    "yosys": "Yosys 0.71+245 (git sha1 db1aa28dd, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "z3": "Z3 version 4.15.5 - 64 bit",
+    "cocotb": "2.1.0"
+  },
+  "limitations": [
+    "Bounded BMC only. SymbiYosys checked tpu_pe for 16 steps with smtbmc z3. This is not an unbounded proof.",
+    "Skew and the array are simulation assertions only. make smoke exercised them. They were not formally proved.",
+    "Datapath, ports, and parameters were not changed. No synthesis, post-route, or hardware result."
+  ]
+}
