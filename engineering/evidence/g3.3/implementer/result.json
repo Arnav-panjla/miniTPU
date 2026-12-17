@@ -1,0 +1,63 @@
+{
+  "task_id": "TPU-G33-DMA",
+  "project_id": "MiniTPU",
+  "status": "IMPLEMENTED",
+  "claim": "implemented",
+  "simulation_claimed": false,
+  "statement": "IMPLEMENTED is not verified. No cocotb simulation was run. No simulation, synthesis, timing, coverage, or hardware result is claimed. Verilator lint is not verification.",
+  "files": [
+    "rtl/dma/tpu_dma_adapter.sv",
+    "docs/adr/0009-dma-adapter.md"
+  ],
+  "sha256": {
+    "rtl/dma/tpu_dma_adapter.sv": "04c81992186aea0c02273dd0a3177be08432d2648968308ee1a7855c579abab9"
+  },
+  "p04": {
+    "commit": "335ff7fdedf11b012d2cfaf45dc629209ff6473fe4f8993d890f7183fe25ec57",
+    "module": "dma_top",
+    "READ_IMPL": 0,
+    "WRITE_IMPL": 0,
+    "sources_copied": false
+  },
+  "checks_before_p04_write": [
+    "nbytes 0 -> RANGE 3",
+    "ext_addr, nbytes, or local not a multiple of 8 -> ALIGN 4",
+    "local span leaves the selected region -> RANGE 3"
+  ],
+  "status_codes": {
+    "OK": 0,
+    "RANGE": 3,
+    "ALIGN": 4,
+    "DMA_READ": 5,
+    "DMA_WRITE": 6
+  },
+  "limitations": [
+    "External address plus length above 2^32 is not rejected before programming. P04 classifies that start and the adapter returns DMA_READ or DMA_WRITE.",
+    "A P04 error with busy set holds dma_cmd_ready low until rst_n. An idle classification error does not.",
+    "A load error can leave a prefix of the local buffer written. A store does not write the scratchpad and can leave a prefix of the external buffer written. Neither is rolled back.",
+    "An unaccepted store beat is withdrawn only after a P04 error.",
+    "A malformed P04 status word is a channel DMA fault and waits for reset.",
+    "irq is not forwarded. IRQ_ENABLE stays at reset 0.",
+    "No AXI memory model is in the RTL."
+  ],
+  "lint": {
+    "tool": "Verilator 5.055 devel rev v5.054-621-gdca5d296d (mod)",
+    "command": "/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/bin/verilator --lint-only -Wall -Wno-UNUSEDPARAM --top-module tpu_dma_adapter rtl/common/tpu_pkg.sv rtl/dma/tpu_dma_adapter.sv ../04-axi-dma-controller/rtl/fifo/sync_fifo.sv ../04-axi-dma-controller/rtl/control/axi_lite_ctrl.sv ../04-axi-dma-controller/rtl/mm2s/mm2s_engine.sv ../04-axi-dma-controller/rtl/s2mm/s2mm_engine.sv ../04-axi-dma-controller/rtl/dma/dma_top.sv",
+    "exit_code": 1,
+    "error_text": "Exiting due to 14 warning(s). None are in rtl/dma/tpu_dma_adapter.sv. TIMESCALEMOD is on rtl/common/tpu_pkg.sv. GENUNNAMED and UNUSEDSIGNAL are in the pinned P04 sources.",
+    "waived_command": "/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/bin/verilator --lint-only -Wall -Wno-UNUSEDPARAM -Wno-TIMESCALEMOD -Wno-GENUNNAMED -Wno-UNUSEDSIGNAL --top-module tpu_dma_adapter rtl/common/tpu_pkg.sv rtl/dma/tpu_dma_adapter.sv ../04-axi-dma-controller/rtl/fifo/sync_fifo.sv ../04-axi-dma-controller/rtl/control/axi_lite_ctrl.sv ../04-axi-dma-controller/rtl/mm2s/mm2s_engine.sv ../04-axi-dma-controller/rtl/s2mm/s2mm_engine.sv ../04-axi-dma-controller/rtl/dma/dma_top.sv",
+    "waived_exit_code": 0,
+    "is_verification": false
+  },
+  "refused": [
+    "edits under 04-axi-dma-controller",
+    "copying P04 sources into 05-mini-tpu",
+    "edits to tpu_csr, tpu_seq, tpu_spad, tests, or STATE",
+    "commit",
+    "cocotb",
+    "an AXI memory model",
+    "pulsing aresetn to clear a sticky error",
+    "a claim that the local buffer is unchanged after a mid-transfer error",
+    "a verification claim"
+  ]
+}

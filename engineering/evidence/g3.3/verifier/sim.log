@@ -1,0 +1,344 @@
+make: Entering directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/dma'
+rm -f sim_build/dma/results.xml
+mkdir -p sim_build/dma
+/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/bin/verilator -cc --exe -Mdir sim_build/dma --top-module tpu_dma_adapter --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/libs -L/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/libs -lcocotbvpi_verilator" -GCAP_A=32768 -GCAP_W=32768 -GCAP_ACC=16384 -GCAP_O=16384 -Wno-UNUSEDPARAM -Wno-TIMESCALEMOD -Wno-GENUNNAMED -Wno-UNUSEDSIGNAL /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/rtl/common/tpu_pkg.sv /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/rtl/dma/tpu_dma_adapter.sv /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/04-axi-dma-controller/rtl/fifo/sync_fifo.sv /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/04-axi-dma-controller/rtl/control/axi_lite_ctrl.sv /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/04-axi-dma-controller/rtl/mm2s/mm2s_engine.sv /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/04-axi-dma-controller/rtl/s2mm/s2mm_engine.sv /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/04-axi-dma-controller/rtl/dma/dma_top.sv /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/share/lib/verilator/verilator.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-621-gdca5d296d (mod)
+- Verilator: Built from 0.503 MB sources in 11 modules, into 0.722 MB in 8 C++ files needing 0.000 MB
+- Verilator: Walltime 0.067 s (elab=0.010, cvt=0.044, bld=0.000); cpu 0.066 s on 1 threads; allocated 27.926 MB
+make -C sim_build/dma  -f Vtop.mk
+make[1]: Entering directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/dma/sim_build/dma'
+g++  -I.  -MMD -I/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/include -I/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -Os  -c -o verilator.o /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/share/lib/verilator/verilator.cpp
+g++ -Os -I. -MMD -I/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/include -I/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o verilated.o /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/include/verilated.cpp
+g++ -Os -I. -MMD -I/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/include -I/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o verilated_dpi.o /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/include/verilated_dpi.cpp
+g++ -Os -I. -MMD -I/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/include -I/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o verilated_vpi.o /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/include/verilated_vpi.cpp
+g++ -Os -I. -MMD -I/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/include -I/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o verilated_threads.o /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp
+python3 /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__Dpi.cpp Vtop__ConstPool__0__Slow.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop_tpu_pkg__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp
+g++ -Os -I. -MMD -I/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/include -I/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o Vtop__ALL.o Vtop__ALL.cpp
+g++    -rdynamic verilator.o verilated.o verilated_dpi.o verilated_vpi.o verilated_threads.o Vtop__ALL.a   -Wl,-rpath,/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/libs -L/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/libs -lcocotbvpi_verilator  -pthread -lpthread -latomic -ldl   -o Vtop
+rm Vtop__ALL.verilator_deplist.tmp
+make[1]: Leaving directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/dma/sim_build/dma'
+rm -f sim_build/dma/results.xml
+COCOTB_TEST_MODULES=test_dma COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tpu_dma_adapter TOPLEVEL_LANG=verilog       \
+         sim_build/dma/Vtop  -GCAP_A=32768 -GCAP_W=32768 -GCAP_ACC=16384 -GCAP_O=16384 -Wno-UNUSEDPARAM -Wno-TIMESCALEMOD -Wno-GENUNNAMED -Wno-UNUSEDSIGNAL   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/home/arnav-panjla/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797535679
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_dma.test_align_rejects (1/4)
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model (read)
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       cocotbext-axi version 0.1.28
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Copyright (c) 2021-2025 Alex Forencich
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       https://github.com/alexforencich/cocotbext-axi
+    60.00ns WARNING  py.warnings                        /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotbext/axi/stream.py:115: DeprecationWarning: Use `handle.set(Immediate(...))` or `handle.value = Immediate(...)` instead.
+                                                          self.ready.setimmediatevalue(self._ready_init)
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+    60.00ns WARNING  py.warnings                        /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotbext/axi/stream.py:120: DeprecationWarning: Use `handle.set(Immediate(...))` or `handle.value = Immediate(...)` instead.
+                                                          self.valid.setimmediatevalue(self._valid_init)
+    60.00ns WARNING  py.warnings                        /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotbext/axi/stream.py:133: DeprecationWarning: Use `handle.set(Immediate(...))` or `handle.value = Immediate(...)` instead.
+                                                          s.setimmediatevalue(v)
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model configuration:
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Address width: 32 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         ID width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Byte size: 8 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Data width: 64 bits (8 bytes)
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model signals:
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         araddr width: 32 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arburst width: 2 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arcache: not present
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arid width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arlen width: 8 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arlock: not present
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arprot: not present
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arqos: not present
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arready width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arregion: not present
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arsize width: 3 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         aruser: not present
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arvalid width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rdata width: 64 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rid width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rlast width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rready width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rresp width: 2 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         ruser: not present
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rvalid width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model (write)
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       cocotbext-axi version 0.1.28
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Copyright (c) 2021-2025 Alex Forencich
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       https://github.com/alexforencich/cocotbext-axi
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model configuration:
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Address width: 32 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         ID width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Byte size: 8 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Data width: 64 bits (8 bytes)
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model signals:
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awaddr width: 32 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awburst width: 2 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awcache: not present
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awid width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awlen width: 8 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awlock: not present
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awprot: not present
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awqos: not present
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awready width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awregion: not present
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awsize width: 3 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awuser: not present
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awvalid width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wdata width: 64 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wlast width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wready width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wstrb width: 8 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wuser: not present
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wvalid width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         bid width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         bready width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         bresp width: 2 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         buser: not present
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi         bvalid width: 1 bits
+    60.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+    60.00ns WARNING  py.warnings                        /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotbext/axi/reset.py:59: DeprecationWarning: Use `signal.value_change` instead.
+                                                          await Edge(reset_signal)
+   170.00ns INFO     cocotb.regression                  test_dma.test_align_rejects passed
+   170.00ns INFO     cocotb.regression                  running test_dma.test_range_rejects (2/4)
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model (read)
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       cocotbext-axi version 0.1.28
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Copyright (c) 2021-2025 Alex Forencich
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       https://github.com/alexforencich/cocotbext-axi
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model configuration:
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Address width: 32 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         ID width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Byte size: 8 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Data width: 64 bits (8 bytes)
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model signals:
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         araddr width: 32 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arburst width: 2 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arcache: not present
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arid width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arlen width: 8 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arlock: not present
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arprot: not present
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arqos: not present
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arready width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arregion: not present
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arsize width: 3 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         aruser: not present
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arvalid width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rdata width: 64 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rid width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rlast width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rready width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rresp width: 2 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         ruser: not present
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rvalid width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model (write)
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       cocotbext-axi version 0.1.28
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Copyright (c) 2021-2025 Alex Forencich
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       https://github.com/alexforencich/cocotbext-axi
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model configuration:
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Address width: 32 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         ID width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Byte size: 8 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Data width: 64 bits (8 bytes)
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model signals:
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awaddr width: 32 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awburst width: 2 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awcache: not present
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awid width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awlen width: 8 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awlock: not present
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awprot: not present
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awqos: not present
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awready width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awregion: not present
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awsize width: 3 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awuser: not present
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awvalid width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wdata width: 64 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wlast width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wready width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wstrb width: 8 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wuser: not present
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wvalid width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         bid width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         bready width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         bresp width: 2 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         buser: not present
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi         bvalid width: 1 bits
+   230.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   300.00ns INFO     cocotb.regression                  test_dma.test_range_rejects passed
+   300.00ns INFO     cocotb.regression                  running test_dma.test_load_16_bytes (3/4)
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model (read)
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       cocotbext-axi version 0.1.28
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Copyright (c) 2021-2025 Alex Forencich
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       https://github.com/alexforencich/cocotbext-axi
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model configuration:
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Address width: 32 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         ID width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Byte size: 8 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Data width: 64 bits (8 bytes)
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model signals:
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         araddr width: 32 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arburst width: 2 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arcache: not present
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arid width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arlen width: 8 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arlock: not present
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arprot: not present
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arqos: not present
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arready width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arregion: not present
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arsize width: 3 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         aruser: not present
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arvalid width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rdata width: 64 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rid width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rlast width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rready width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rresp width: 2 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         ruser: not present
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rvalid width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model (write)
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       cocotbext-axi version 0.1.28
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Copyright (c) 2021-2025 Alex Forencich
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       https://github.com/alexforencich/cocotbext-axi
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model configuration:
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Address width: 32 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         ID width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Byte size: 8 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Data width: 64 bits (8 bytes)
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model signals:
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awaddr width: 32 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awburst width: 2 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awcache: not present
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awid width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awlen width: 8 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awlock: not present
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awprot: not present
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awqos: not present
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awready width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awregion: not present
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awsize width: 3 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awuser: not present
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awvalid width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wdata width: 64 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wlast width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wready width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wstrb width: 8 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wuser: not present
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wvalid width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         bid width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         bready width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         bresp width: 2 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         buser: not present
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi         bvalid width: 1 bits
+   360.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   440.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Read burst arid: 0x0 araddr: 0x00001000 arlen: 1 arsize: 3 arprot: 0
+   610.00ns INFO     cocotb.regression                  test_dma.test_load_16_bytes passed
+   610.00ns INFO     cocotb.regression                  running test_dma.test_store_16_bytes (4/4)
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model (read)
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       cocotbext-axi version 0.1.28
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Copyright (c) 2021-2025 Alex Forencich
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       https://github.com/alexforencich/cocotbext-axi
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model configuration:
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Address width: 32 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         ID width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Byte size: 8 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Data width: 64 bits (8 bytes)
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model signals:
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         araddr width: 32 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arburst width: 2 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arcache: not present
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arid width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arlen width: 8 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arlock: not present
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arprot: not present
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arqos: not present
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arready width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arregion: not present
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arsize width: 3 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         aruser: not present
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         arvalid width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rdata width: 64 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rid width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rlast width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rready width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rresp width: 2 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         ruser: not present
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         rvalid width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model (write)
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       cocotbext-axi version 0.1.28
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Copyright (c) 2021-2025 Alex Forencich
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       https://github.com/alexforencich/cocotbext-axi
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model configuration:
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Address width: 32 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         ID width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Byte size: 8 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         Data width: 64 bits (8 bytes)
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       AXI slave model signals:
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awaddr width: 32 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awburst width: 2 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awcache: not present
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awid width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awlen width: 8 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awlock: not present
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awprot: not present
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awqos: not present
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awready width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awregion: not present
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awsize width: 3 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awuser: not present
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         awvalid width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wdata width: 64 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wlast width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wready width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wstrb width: 8 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wuser: not present
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         wvalid width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         bid width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         bready width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         bresp width: 2 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         buser: not present
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi         bvalid width: 1 bits
+   670.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Reset de-asserted
+   860.00ns INFO     cocotb.tpu_dma_adapter.m_axi       Write burst awid: 0x0 awaddr: 0x00002000 awlen: 1 awsize: 3 awprot: 0
+   940.00ns INFO     cocotb.regression                  test_dma.test_store_16_bytes passed
+   940.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_dma.test_align_rejects    PASS         170.00           0.00      37871.51  **
+                                                        ** test_dma.test_range_rejects    PASS         130.00           0.00      47993.68  **
+                                                        ** test_dma.test_load_16_bytes    PASS         310.00           0.00      95107.05  **
+                                                        ** test_dma.test_store_16_bytes   PASS         330.00           0.01      63875.25  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                940.00           0.02      57608.28  **
+                                                        **************************************************************************************
+- (null):0: Verilog $finish
+make: Leaving directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/dma'
