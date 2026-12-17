@@ -1,0 +1,2 @@
+verification/memory make: 0
+repo-root smoke: 0

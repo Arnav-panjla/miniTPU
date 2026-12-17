@@ -1,0 +1,41 @@
+{
+  "task_id": "TPU-G21-SPAD",
+  "project_id": "MiniTPU",
+  "status": "IMPLEMENTED",
+  "claim": "implemented",
+  "simulation_claimed": false,
+  "statement": "No simulation was claimed. IMPLEMENTED is not VERIFIED and is not acceptance of the block.",
+  "files": [
+    "rtl/memory/tpu_spad.sv",
+    "docs/adr/0003-scratchpad.md"
+  ],
+  "sha256": {
+    "rtl/memory/tpu_spad.sv": "77755e20512ac5bb8a124aa53e2eaf0e755c2c8bfdd2bef226895635438c0d5b",
+    "docs/adr/0003-scratchpad.md": "602b5e823c33565be86fb28a75b6079e1ab04f36830af80d21826983af13d998"
+  },
+  "parameters": [
+    "CAP_A = 32768",
+    "CAP_W = 32768",
+    "CAP_ACC = 16384",
+    "CAP_O = 16384"
+  ],
+  "ports": [
+    "input logic clk",
+    "input logic rst_n",
+    "input logic [3:0] req_valid",
+    "output logic [3:0] req_ready",
+    "input logic [3:0][1:0] region",
+    "input logic [3:0][31:0] addr",
+    "input logic [3:0] write",
+    "input logic [3:0][63:0] wdata",
+    "input logic [3:0][7:0] wstrb",
+    "input logic [3:0][3:0] nbytes",
+    "output logic [3:0] resp_valid",
+    "input logic [3:0] resp_ready",
+    "output logic [3:0][63:0] rdata",
+    "output logic [3:0] error",
+    "output logic [31:0] conflict_cycles",
+    "output logic [31:0] wait_cycles",
+    "output logic [31:0] bank_conflict_cycles"
+  ]
+}

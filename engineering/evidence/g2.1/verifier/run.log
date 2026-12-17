@@ -1,0 +1,23 @@
+rm -f sim_build/spad/results.xml
+rm -f sim_build/spad/results.xml
+COCOTB_TEST_MODULES=test_spad COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tpu_spad TOPLEVEL_LANG=verilog       \
+         sim_build/spad/Vtop  -GCAP_A=64 -GCAP_W=64 -GCAP_ACC=32 -GCAP_O=32   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/home/arnav-panjla/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797526962
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_spad.v03_scratchpad_contract (1/1)
+ 13241.00ns INFO     cocotb.tpu_spad                    V03 spad contract seed=20261218 caps={0: 64, 1: 64, 2: 32, 3: 32}
+ 13241.00ns INFO     cocotb.regression                  test_spad.v03_scratchpad_contract passed
+ 13241.00ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_spad.v03_scratchpad_contract   PASS       13241.00           0.10     131548.14  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                   13241.00           0.10     131264.47  **
+                                                        *******************************************************************************************
+- (null):0: Verilog $finish
