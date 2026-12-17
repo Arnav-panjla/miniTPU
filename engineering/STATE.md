@@ -67,7 +67,15 @@ G3.3 DMA adapter accepted on 2026-12-18.
 - Executor and verifier evidence under `engineering/evidence/g3.3/`; both SIGNOFF files record **PASS**.
 - Not synthesis signoff. Next gate is **tpu_top**.
 
+G3.4 integrated accelerator top accepted on 2026-12-18.
+
+- Signed source commit `2723d542c4ac9cc5b060e8d6211301f714a3e3ac40dfa370501230a9660b762f`.
+- RTL `rtl/top/tpu_top.sv` SHA-256: `727b4b3a668d1e4fc46b5ade783ba0175ce260282b1f9b944a4e8940821f2825`.
+- One program: bytes **2** and **3**, accumulator **6**, real **P04** DMA. Performance counters are tied to **0**.
+- Cocotb **PASS** (`verification/top`, `test_ddr_load_matmul_1x1`). Executor and verifier evidence under `engineering/evidence/g3.4/`; both SIGNOFF files record **PASS**.
+- Not the **13×259** flagship. Not synthesis signoff. Next open gates are a **tiny MLP lowerer** and a **labeled Yosys estimate**.
+
 - No pending candidates or active leases. Vivado is absent. ORFS image is available; execution remains untested.
-- Full **G2** is **not complete** until the flagship workload runs. **G3** is started; **G3.1**, **G3.2**, and **G3.3** are accepted; **tpu_top**, the **13×259** flagship slice, and full **G3** are not approved.
+- Full **G2** is **not complete** until the flagship workload runs. **G3** is in progress; **G3.1**, **G3.2**, **G3.3**, and **G3.4** are accepted; the **13×259** flagship slice, full **G3**, and synthesis are not approved.
 
 Evidence commits that record verification baselines are not the signed source commits above.
