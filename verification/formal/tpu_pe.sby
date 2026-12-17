@@ -1,0 +1,16 @@
+# Bounded BMC of tpu_pe only. Depth 16 is not an unbounded proof and not an array proof.
+# The assertions are the contract monitor in rtl/mxu/tpu_pe.sv.
+
+[options]
+mode bmc
+depth 16
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal -sv tpu_pe.sv
+prep -top tpu_pe
+
+[files]
+../../rtl/mxu/tpu_pe.sv

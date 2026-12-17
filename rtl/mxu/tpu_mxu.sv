@@ -52,6 +52,22 @@ module tpu_mxu #(
       end
     end
   endgenerate
+
+`ifdef VERILATOR
+  // Stall holds the partial vector with the PE rule. Simulation only.
+  logic                  mon_seen = 1'b0;
+  logic                  mon_rst, mon_clear, mon_step;
+  logic [R*C*32-1:0]     mon_partial = '0;
+  always_ff @(posedge clk) begin
+    if (mon_seen && mon_rst && !mon_clear && !mon_step)
+      assert (partial == mon_partial);
+    mon_seen    <= 1'b1;
+    mon_rst     <= rst_n;
+    mon_clear   <= clear;
+    mon_step    <= step;
+    mon_partial <= partial;
+  end
+`endif
 endmodule
 
 // Sim top. Wires skew edges into the array. Not a separate architectural block.

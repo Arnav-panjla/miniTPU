@@ -1,6 +1,6 @@
 # Agents
 
-This directory is MiniTPU G0/G1 only. Read `docs/adr/0001-os-int8-pipeline.md` before changing RTL or the golden.
+This directory covers MiniTPU G0 through G3. Read `docs/adr/0001-os-int8-pipeline.md` before changing RTL or the golden. The approved progression is G1 baseline verification, G2 memory and compute, then G3 programmable execution. Preserve historical evidence when recording new source snapshots.
 
 Write only inside `05-mini-tpu`. Do not modify P01–P04, `management/`, portfolio `.cursor/`, or the shared `.venv`.
 

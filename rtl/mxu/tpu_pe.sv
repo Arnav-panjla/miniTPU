@@ -52,6 +52,54 @@ module tpu_pe (
       end
     end
   end
+
+`ifdef FORMAL
+  `define TPU_PE_MON
+`endif
+`ifdef VERILATOR
+  `define TPU_PE_MON
+`endif
+`ifdef TPU_PE_MON
+  // Contract monitor. Samples the deciding inputs and checks the committed
+  // outputs on the following edge. Does not drive the PE ports.
+  logic        mon_seen = 1'b0;
+  logic        mon_rst, mon_clear, mon_step, mon_av, mon_bv;
+  logic [7:0]  mon_ai, mon_bi, mon_ao, mon_bo;
+  logic        mon_avo, mon_bvo;
+  logic [31:0] mon_acc;
+
+  always_ff @(posedge clk) begin
+    if (mon_seen) begin
+      if (!mon_rst || mon_clear) begin
+        assert (a_o == 8'h00 && a_vo == 1'b0 && b_o == 8'h00 && b_vo == 1'b0 && acc == 32'h0);
+      end else if (!mon_step) begin
+        assert (a_o == mon_ao && a_vo == mon_avo && b_o == mon_bo && b_vo == mon_bvo && acc == mon_acc);
+      end else begin
+        assert (a_o == mon_ai && a_vo == mon_av && b_o == mon_bi && b_vo == mon_bv);
+        if (mon_av && mon_bv)
+          assert (acc == mac_add(mon_acc, mon_ai, mon_bi));
+        else
+          assert (acc == mon_acc);
+      end
+    end
+    mon_seen  <= 1'b1;
+    mon_rst   <= rst_n;
+    mon_clear <= clear;
+    mon_step  <= step;
+    mon_ai    <= a_i;
+    mon_av    <= a_v;
+    mon_bi    <= b_i;
+    mon_bv    <= b_v;
+    mon_ao    <= a_o;
+    mon_avo   <= a_vo;
+    mon_bo    <= b_o;
+    mon_bvo   <= b_vo;
+    mon_acc   <= acc;
+  end
+`endif
+`ifdef TPU_PE_MON
+  `undef TPU_PE_MON
+`endif
 endmodule
 
 `default_nettype wire
