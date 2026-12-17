@@ -1,0 +1,25 @@
+make: Entering directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/csr'
+rm -f sim_build/csr/results.xml
+rm -f sim_build/csr/results.xml
+COCOTB_TEST_MODULES=test_csr COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tpu_csr TOPLEVEL_LANG=verilog       \
+         sim_build/csr/Vtop  -GR=8 -GC=8 -GCAP_K=256 -GCAP_A=32768 -GCAP_W=32768 -GCAP_ACC=16384 -GCAP_O=16384 -GCAP_IMEM=256   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/home/arnav-panjla/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797534191
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_csr.test_csr_map_and_rw (1/1)
+  1200.00ns INFO     cocotb.regression                  test_csr.test_csr_map_and_rw passed
+  1200.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_csr.test_csr_map_and_rw   PASS        1200.00           0.00     666543.73  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0               1200.00           0.00     588190.03  **
+                                                        **************************************************************************************
+- (null):0: Verilog $finish
+make: Leaving directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/csr'
+EXIT=0

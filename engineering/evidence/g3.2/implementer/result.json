@@ -1,0 +1,31 @@
+{
+  "task_id": "TPU-G32-CSR",
+  "project_id": "MiniTPU",
+  "status": "IMPLEMENTED",
+  "claim": "implemented",
+  "simulation_claimed": false,
+  "statement": "IMPLEMENTED is not verified. No cocotb simulation was run. No simulation, synthesis, timing, coverage, or hardware result is claimed. Verilator lint is not verification.",
+  "files": [
+    "rtl/ctrl/tpu_csr.sv",
+    "docs/adr/0008-csr.md"
+  ],
+  "sha256": {
+    "rtl/ctrl/tpu_csr.sv": "49934c9a6f03090ec29ac1c4ca334fbdbbf6cd11181bf98653edace189c75e7b"
+  },
+  "registers_refused": [],
+  "limitations": [
+    "Reserved bits must be zero or the write is SLVERR and nothing changes: CONTROL[31:2], IRQ_ACK[31:1], IRQ_EN[31:1], REQ_MULT[31].",
+    "PROG_LEN outside 1..256 is SLVERR and the old value stays. Reset length is 0, so START before a legal PROG_LEN write is SLVERR and does not pulse.",
+    "REQ_SHIFT above 62 is SLVERR and the old shift stays.",
+    "No separate DMA-fault input. START is gated only by the busy input.",
+    "ctr_inc bits add one while busy. This block does not measure the nine events.",
+    "The instruction window is fixed at 256 instructions. CAP_IMEM reports its parameter and does not resize the window.",
+    "Reads of CONTROL and IRQ_ACK return 0 with OKAY."
+  ],
+  "lint": {
+    "tool": "Verilator 5.055 devel rev v5.054-621-gdca5d296d (mod)",
+    "command": "/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.tools/oss-cad-suite/bin/verilator --lint-only -Wall -Wno-UNUSEDPARAM --top-module tpu_csr rtl/common/tpu_pkg.sv rtl/ctrl/tpu_csr.sv",
+    "exit_code": 0,
+    "is_verification": false
+  }
+}
