@@ -20,7 +20,15 @@ G2.1 banked scratchpad accepted on 2026-12-17.
 - Independent verifier **PASS** on the same RTL hash before the evidence commit (`engineering/evidence/g2.1/verifier/SIGNOFF.md`); same-model-family review, not adversarial.
 - Initialized-byte tracking is exercised in the testbench, not implemented in RTL. Per-bank arrays are simulation memory, not inferred-RAM or synthesis evidence. No synthesis signoff.
 
+G2.3 sequential vector engine accepted on 2026-12-17.
+
+- Signed source commit `a3f007c894196b6aa1563494a2f6853bc1dc98ee2158987de720f5f5e1e79a5a`.
+- RTL `rtl/vec/tpu_vec.sv` SHA-256: `6751628e6ff09b7374580eb5966a77cc630ffa742e7efa6b7fccdf0af8eced84`.
+- V05 cocotb **PASS**. Elaborated capacities **64**; seed is not a full-size memory fill. **ADD_BIAS**, **RELU**, **REQUANT** exercised.
+- Executor and verifier evidence under `engineering/evidence/g2.3/`; both SIGNOFF files record **PASS**.
+- Not synthesis signoff. No hardware validation.
+
 - No pending candidates or active leases. Vivado is absent. ORFS image is available; execution remains untested.
-- Next programme milestone is **G2.2 tile loader and compute controller**. G2.3, G2.4, and full **G2** (loader beyond G2.2 scope as phased, accumulation, vector V03–V05) are **not started**. **G3** is **not started**.
+- **G2.2** tile loader and compute controller remains **open**. Next unfinished RTL gate is **G2.2**. **G2.4** and full **G2** are **not complete**. **G3** is **not started**.
 
 Evidence commits that record verification baselines are not the signed source commits above.
