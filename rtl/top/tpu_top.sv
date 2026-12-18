@@ -89,6 +89,23 @@ module tpu_top #(
   logic [30:0]       csr_req_mult;
   logic [5:0]        csr_req_shift;
   logic              seq_busy;
+  logic perf_retire, perf_dma_wait, perf_step, perf_stall;
+  logic [31:0] perf_macs;
+  logic [8:0][63:0] ctr_delta;
+  always_comb begin
+    ctr_delta = '0;
+    ctr_delta[0] = 64'(seq_busy);
+    ctr_delta[1] = 64'(perf_retire);
+    ctr_delta[2] = 64'(perf_macs);
+    ctr_delta[3] = 64'(perf_macs);
+    ctr_delta[4] = (m_axi_rvalid && m_axi_rready) ? 64'd8 : 64'd0;
+    for (int b = 0; b < 8; b++)
+      if (m_axi_wvalid && m_axi_wready && m_axi_wstrb[b])
+        ctr_delta[5] = ctr_delta[5] + 64'd1;
+    ctr_delta[6] = 64'(perf_step);
+    ctr_delta[7] = 64'(perf_dma_wait);
+    ctr_delta[8] = 64'(perf_stall);
+  end
   logic              seq_done;
   logic              seq_error;
   logic [7:0]        seq_fault_code;
@@ -256,7 +273,7 @@ module tpu_top #(
     .fault_pc       (seq_fault_pc),
     .imem_addr      (seq_imem_addr),
     .imem_rdata     (csr_imem_rdata),
-    .ctr_inc        (9'd0),
+    .ctr_delta      (ctr_delta),
     .irq            (irq)
   );
 
@@ -275,6 +292,8 @@ module tpu_top #(
     .imem_addr      (seq_imem_addr),
     .imem_rdata     (csr_imem_rdata),
     .busy           (seq_busy),
+    .perf_retire    (perf_retire),
+    .perf_dma_wait  (perf_dma_wait),
     .done           (seq_done),
     .error          (seq_error),
     .fault_code     (seq_fault_code),
@@ -337,6 +356,9 @@ module tpu_top #(
     .resp_valid      (cmp_resp_valid),
     .resp_ready      (cmp_resp_ready),
     .status          (cmp_status),
+    .perf_step       (perf_step),
+    .perf_stall      (perf_stall),
+    .perf_macs       (perf_macs),
     .spad_req_valid  (cmp_req_valid),
     .spad_req_ready  (cmp_req_ready),
     .spad_region     (cmp_region),

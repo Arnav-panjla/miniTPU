@@ -25,6 +25,8 @@ module tpu_seq #(
   input  logic [127:0]      imem_rdata,
 
   output logic              busy,
+  output logic              perf_retire,
+  output logic              perf_dma_wait,
   output logic              done,
   output logic              error,
   output logic [7:0]        fault_code,
@@ -140,6 +142,11 @@ module tpu_seq #(
 
   // PC is stable through S_FETCH, so rdata sampled in S_EXEC matches it.
   assign imem_addr = pc[7:0];
+  assign perf_retire = ((state == S_EXEC) && (dec_code == 8'(ST_OK)) && (op_w == OP_HALT)) ||
+                       (state == S_SYNC) ||
+                       ((((state == S_ISSUE) && ready_i) || (state == S_WAIT)) &&
+                        resp_i && (st_i == 8'(ST_OK)));
+  assign perf_dma_wait = (eng_q == ENG_DMA) && ((state == S_ISSUE) || (state == S_WAIT));
   assign busy = (state != S_IDLE);
   assign length_ok = (program_length >= 9'd1) && (program_length <= 9'd256);
 

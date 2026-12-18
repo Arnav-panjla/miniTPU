@@ -25,6 +25,9 @@ module tpu_compute #(
   output logic               resp_valid,
   input  logic               resp_ready,
   output logic [3:0]         status,
+  output logic               perf_step,
+  output logic               perf_stall,
+  output logic [31:0]        perf_macs,
 
   output logic [3:0]         spad_req_valid,
   input  logic [3:0]         spad_req_ready,
@@ -153,6 +156,19 @@ module tpu_compute #(
   assign cmd_ready = rst_n && (state == ST_IDLE) && !resp_valid;
   assign ld_start = (state == ST_LOAD) && !load_armed;
   assign step_fire = (state == ST_RUN) && ld_bytes_ready && (issue_t < steps_q);
+  assign perf_step = step_fire;
+  assign perf_stall = (state == ST_LOAD) || ((state == ST_RUN) && !step_fire);
+  // ADR-0001 schedules operand p at PE(i,j) on step p+i+j.
+  always_comb begin
+    perf_macs = 32'd0;
+    for (int i = 0; i < R; i++) begin
+      for (int j = 0; j < C; j++) begin
+        if (step_fire && (i < int'(m_q)) && (j < int'(n_q)) &&
+            (issue_t >= 32'(i+j)) && ((issue_t - 32'(i+j)) < 32'(k_q)))
+          perf_macs = perf_macs + 32'd1;
+      end
+    end
+  end
   assign arr_clear = (state == ST_CLEAR);
   assign wb_last = ((32'(wb_i) + 32'd1) == 32'(m_q)) &&
                    ((32'(wb_j) + 32'd1) == 32'(n_q));

@@ -47,7 +47,7 @@ def _idle_axi(dut):
     dut.fault_code.value = 0
     dut.fault_pc.value = 0
     dut.imem_addr.value = 0
-    dut.ctr_inc.value = 0
+    dut.ctr_delta.value = 0
 
 
 async def tick(dut):
@@ -276,10 +276,10 @@ async def test_csr_map_and_rw(dut):
 
     await axi_write(dut, A_PROG, 4)
     dut.busy.value = 1
-    dut.ctr_inc.value = 1
+    dut.ctr_delta.value = 1
     await tick(dut)
     await tick(dut)
-    dut.ctr_inc.value = 0
+    dut.ctr_delta.value = 0
     ctr = await axi_read(dut, A_CTR0_LO)
     assert ctr == 2, ctr
     dut.busy.value = 0
@@ -289,3 +289,19 @@ async def test_csr_map_and_rw(dut):
     await tick(dut)
     ctr = await axi_read(dut, A_CTR0_LO)
     assert ctr == 0, ctr
+
+@cocotb.test()
+async def counter_deltas_saturate(dut):
+    await run_startup(dut)
+    dut.busy.value = 1
+    maximum = (1 << 64) - 1
+    dut.ctr_delta.value = (64 << (2 * 64)) | (8 << (4 * 64)) | (maximum - 2)
+    await tick(dut)
+    dut.ctr_delta.value = (64 << (2 * 64)) | (8 << (4 * 64)) | 9
+    await tick(dut)
+    dut.ctr_delta.value = 0
+    dut.busy.value = 0
+    assert await axi_read(dut, 0x100) == 0xFFFFFFFF
+    assert await axi_read(dut, 0x104) == 0xFFFFFFFF
+    assert await axi_read(dut, 0x110) == 128
+    assert await axi_read(dut, 0x120) == 16

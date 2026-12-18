@@ -11,7 +11,7 @@
 // Reserved bits of a write must be zero or the write is SLVERR and
 // changes nothing. ISA_RUNTIME does not allow those bits to be ignored.
 //
-// Counters do not measure anything. Each ctr_inc bit adds one while the
+// Counters do not measure anything. Per-cycle ctr_delta values are accumulated while the
 // sequencer says busy, and saturates at 2^64-1. An accepted START clears
 // all nine. This module does not instantiate the sequencer.
 module tpu_csr #(
@@ -65,7 +65,7 @@ module tpu_csr #(
   input  logic [7:0]   imem_addr,
   output logic [127:0] imem_rdata,
 
-  input  logic [8:0]   ctr_inc,
+  input  logic [8:0][63:0] ctr_delta,
   output logic         irq
 );
   import tpu_pkg::ID;
@@ -446,15 +446,16 @@ module tpu_csr #(
         end
       end
 
-      // ctr_inc[0] busy cycles, [1] retired instructions, [2] MAC count,
+      // ctr_delta[0] busy cycles, [1] retired instructions, [2] MAC count,
       // [3] useful MAC count, [4] DMA read bytes, [5] DMA write bytes,
       // [6] compute steps, [7] DMA wait cycles, [8] compute stall cycles.
-      // Each bit adds one while busy. This block does not define the events.
+      // Event producers supply unsigned deltas. Overflow saturates.
       for (int i = 0; i < CTR_N; i++) begin
         if (do_start)
           ctr_q[i] <= 64'h0;
-        else if (busy && ctr_inc[i] && (ctr_q[i] != 64'hFFFF_FFFF_FFFF_FFFF))
-          ctr_q[i] <= ctr_q[i] + 64'd1;
+        else if (busy)
+          ctr_q[i] <= (ctr_delta[i] > (64'hFFFF_FFFF_FFFF_FFFF - ctr_q[i]))
+                      ? 64'hFFFF_FFFF_FFFF_FFFF : ctr_q[i] + ctr_delta[i];
       end
     end
   end
