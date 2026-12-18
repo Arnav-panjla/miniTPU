@@ -75,6 +75,17 @@ G3.4 integrated accelerator top accepted on 2026-12-18.
 - Cocotb **PASS** (`verification/top`, `test_ddr_load_matmul_1x1`). Executor and verifier evidence under `engineering/evidence/g3.4/`; both SIGNOFF files record **PASS**.
 - Not the **13×259** flagship. Not synthesis signoff. Next open gate is a **labeled Yosys estimate**.
 
+DMA flagship simulation recorded on 2026-12-18 (not full G2 or G3 signoff).
+
+- Live performance counters and the DMA **13×259×11** flagship are committed at `4344102af91436c2b8aa5b379b6e13208760588c75d804233570a99e6fca80dd`; counter CSR wiring is at parent `51d692daae07aed41b710a26350d14cce0e137479be868b6de412b58d797fa90`.
+- Executor and verifier evidence under `engineering/evidence/flagship/`; both SIGNOFF files record **PASS**.
+- Independent verifier reran `verification/isa` (`test_isa`), `verification/integ`, and `verification/top`; all exited **0** (see logs under `engineering/evidence/flagship/verifier/`).
+- Two launches of **13×259×11** reported **143** correct outputs each (`engineering/evidence/flagship/verifier/flagship.json`). CSR counter readbacks: launch **0** `[12462, 58, 37037, 37037, 13264, 720, 1148, 6165, 2116]`; launch **1** `[12466, 58, 37037, 37037, 13264, 720, 1148, 6169, 2116]`. Busy cycles **12462** and **12466**; retired instructions **58**; MAC **37037**; enabled steps **1148** on both; DMA read bytes **13264**, write **720**; DMA wait **6165** and **6169**; compute stall **2116**.
+- Cocotb AXI monitor checked DMA byte counters; MAC and step counters matched constants in the test — not recounted from PE operand-valid pairs.
+- `make demo` runs `verification/top`; `make demo-g2` runs `verification/integ`, not a separate **13×259** local-memory binary.
+- **G2** and **G3** are **not fully complete**: no separate local-memory flagship, no sticky DMA fault test, no cycle-model parity, and no claim that the emulator was compared to RTL in this sign-off.
+- Not synthesis signoff. Same-model-family review, not adversarial.
+
 G4 tiny MLP lowerer (partial; not full G4).
 
 - Committed at `3eb61d4ff2446f07d0cb54d2b4423ca1dd73b126082a45f9a9f386cc8dad7ec3`.
@@ -89,6 +100,6 @@ G5 Yosys estimate (partial; not full G5).
 - Transformer projection, host-fallback experiments, and the **13×259** flagship were **not** run. Full **G5** is **not** complete.
 
 - No pending candidates or active leases. Vivado is absent. ORFS image is available; execution remains untested.
-- Full **G2** is **not complete** until the flagship workload runs. **G3** is in progress; **G3.1**, **G3.2**, **G3.3**, and **G3.4** are accepted; the **13×259** flagship slice, full **G3**, and place-and-route are not approved. **G4** is **not complete** (tiny lowerer only). **G5** is **not complete** (reduced-capacity Yosys estimate only).
+- DMA **13×259×11** flagship simulation is recorded at `4344102` (CSR live counters). Full **G2** and **G3** remain **not fully complete** (see flagship section). **G3.1**, **G3.2**, **G3.3**, and **G3.4** are accepted. **G4** is **not complete** (tiny lowerer only). **G5** is **not complete** (reduced-capacity Yosys estimate only). Not synthesis or place-and-route signoff.
 
 Evidence commits that record verification baselines are not the signed source commits above.

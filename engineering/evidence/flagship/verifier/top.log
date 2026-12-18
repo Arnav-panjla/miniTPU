@@ -1,0 +1,441 @@
+make: Entering directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/top'
+rm -f sim_build/top/results.xml
+rm -f sim_build/top/results.xml
+COCOTB_TEST_MODULES=test_top COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tpu_top TOPLEVEL_LANG=verilog       \
+         sim_build/top/Vtop  -GR=8 -GC=8 -GCAP_A=32768 -GCAP_W=32768 -GCAP_ACC=16384 -GCAP_O=16384 -Wno-UNUSEDPARAM -Wno-TIMESCALEMOD -Wno-GENUNNAMED -Wno-UNUSEDSIGNAL --x-assign fast --x-initial fast   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/home/arnav-panjla/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797577503
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_top.test_ddr_load_matmul_1x1 (1/2)
+                                                            LOAD A/W from AXI4 memory, MATMUL 1×1×1, read ACC via c3 host port.
+    60.00ns INFO     cocotb.tpu_top.m_axi               AXI slave model (read)
+    60.00ns INFO     cocotb.tpu_top.m_axi               cocotbext-axi version 0.1.28
+    60.00ns INFO     cocotb.tpu_top.m_axi               Copyright (c) 2021-2025 Alex Forencich
+    60.00ns INFO     cocotb.tpu_top.m_axi               https://github.com/alexforencich/cocotbext-axi
+    60.00ns WARNING  py.warnings                        /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotbext/axi/stream.py:115: DeprecationWarning: Use `handle.set(Immediate(...))` or `handle.value = Immediate(...)` instead.
+                                                          self.ready.setimmediatevalue(self._ready_init)
+    60.00ns INFO     cocotb.tpu_top.m_axi               Reset de-asserted
+    60.00ns WARNING  py.warnings                        /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotbext/axi/stream.py:120: DeprecationWarning: Use `handle.set(Immediate(...))` or `handle.value = Immediate(...)` instead.
+                                                          self.valid.setimmediatevalue(self._valid_init)
+    60.00ns WARNING  py.warnings                        /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotbext/axi/stream.py:133: DeprecationWarning: Use `handle.set(Immediate(...))` or `handle.value = Immediate(...)` instead.
+                                                          s.setimmediatevalue(v)
+    60.00ns INFO     cocotb.tpu_top.m_axi               Reset de-asserted
+    60.00ns INFO     cocotb.tpu_top.m_axi               AXI slave model configuration:
+    60.00ns INFO     cocotb.tpu_top.m_axi                 Address width: 32 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 ID width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 Byte size: 8 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 Data width: 64 bits (8 bytes)
+    60.00ns INFO     cocotb.tpu_top.m_axi               AXI slave model signals:
+    60.00ns INFO     cocotb.tpu_top.m_axi                 araddr width: 32 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 arburst width: 2 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 arcache: not present
+    60.00ns INFO     cocotb.tpu_top.m_axi                 arid width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 arlen width: 8 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 arlock: not present
+    60.00ns INFO     cocotb.tpu_top.m_axi                 arprot: not present
+    60.00ns INFO     cocotb.tpu_top.m_axi                 arqos: not present
+    60.00ns INFO     cocotb.tpu_top.m_axi                 arready width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 arregion: not present
+    60.00ns INFO     cocotb.tpu_top.m_axi                 arsize width: 3 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 aruser: not present
+    60.00ns INFO     cocotb.tpu_top.m_axi                 arvalid width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 rdata width: 64 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 rid width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 rlast width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 rready width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 rresp width: 2 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 ruser: not present
+    60.00ns INFO     cocotb.tpu_top.m_axi                 rvalid width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi               Reset de-asserted
+    60.00ns INFO     cocotb.tpu_top.m_axi               AXI slave model (write)
+    60.00ns INFO     cocotb.tpu_top.m_axi               cocotbext-axi version 0.1.28
+    60.00ns INFO     cocotb.tpu_top.m_axi               Copyright (c) 2021-2025 Alex Forencich
+    60.00ns INFO     cocotb.tpu_top.m_axi               https://github.com/alexforencich/cocotbext-axi
+    60.00ns INFO     cocotb.tpu_top.m_axi               Reset de-asserted
+    60.00ns INFO     cocotb.tpu_top.m_axi               Reset de-asserted
+    60.00ns INFO     cocotb.tpu_top.m_axi               Reset de-asserted
+    60.00ns INFO     cocotb.tpu_top.m_axi               AXI slave model configuration:
+    60.00ns INFO     cocotb.tpu_top.m_axi                 Address width: 32 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 ID width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 Byte size: 8 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 Data width: 64 bits (8 bytes)
+    60.00ns INFO     cocotb.tpu_top.m_axi               AXI slave model signals:
+    60.00ns INFO     cocotb.tpu_top.m_axi                 awaddr width: 32 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 awburst width: 2 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 awcache: not present
+    60.00ns INFO     cocotb.tpu_top.m_axi                 awid width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 awlen width: 8 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 awlock: not present
+    60.00ns INFO     cocotb.tpu_top.m_axi                 awprot: not present
+    60.00ns INFO     cocotb.tpu_top.m_axi                 awqos: not present
+    60.00ns INFO     cocotb.tpu_top.m_axi                 awready width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 awregion: not present
+    60.00ns INFO     cocotb.tpu_top.m_axi                 awsize width: 3 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 awuser: not present
+    60.00ns INFO     cocotb.tpu_top.m_axi                 awvalid width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 wdata width: 64 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 wlast width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 wready width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 wstrb width: 8 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 wuser: not present
+    60.00ns INFO     cocotb.tpu_top.m_axi                 wvalid width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 bid width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 bready width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 bresp width: 2 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi                 buser: not present
+    60.00ns INFO     cocotb.tpu_top.m_axi                 bvalid width: 1 bits
+    60.00ns INFO     cocotb.tpu_top.m_axi               Reset de-asserted
+    60.00ns WARNING  py.warnings                        /home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/.venv/lib/python3.13/site-packages/cocotbext/axi/reset.py:59: DeprecationWarning: Use `signal.value_change` instead.
+                                                          await Edge(reset_signal)
+   690.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001000 arlen: 0 arsize: 3 arprot: 0
+   900.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001100 arlen: 0 arsize: 3 arprot: 0
+  1371.00ns INFO     cocotb.regression                  test_top.test_ddr_load_matmul_1x1 passed
+  1371.00ns INFO     cocotb.regression                  running test_top.test_flagship_dma_roundtrip (2/2)
+                                                            13x259x11, all tiles and K chunks, real DMA STORE, two launches.
+  1422.00ns INFO     cocotb.tpu_top.m_axi               AXI slave model (read)
+  1422.00ns INFO     cocotb.tpu_top.m_axi               cocotbext-axi version 0.1.28
+  1422.00ns INFO     cocotb.tpu_top.m_axi               Copyright (c) 2021-2025 Alex Forencich
+  1422.00ns INFO     cocotb.tpu_top.m_axi               https://github.com/alexforencich/cocotbext-axi
+  1422.00ns INFO     cocotb.tpu_top.m_axi               Reset de-asserted
+  1422.00ns INFO     cocotb.tpu_top.m_axi               Reset de-asserted
+  1422.00ns INFO     cocotb.tpu_top.m_axi               AXI slave model configuration:
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 Address width: 32 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 ID width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 Byte size: 8 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 Data width: 64 bits (8 bytes)
+  1422.00ns INFO     cocotb.tpu_top.m_axi               AXI slave model signals:
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 araddr width: 32 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 arburst width: 2 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 arcache: not present
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 arid width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 arlen width: 8 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 arlock: not present
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 arprot: not present
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 arqos: not present
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 arready width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 arregion: not present
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 arsize width: 3 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 aruser: not present
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 arvalid width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 rdata width: 64 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 rid width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 rlast width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 rready width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 rresp width: 2 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 ruser: not present
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 rvalid width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi               Reset de-asserted
+  1422.00ns INFO     cocotb.tpu_top.m_axi               AXI slave model (write)
+  1422.00ns INFO     cocotb.tpu_top.m_axi               cocotbext-axi version 0.1.28
+  1422.00ns INFO     cocotb.tpu_top.m_axi               Copyright (c) 2021-2025 Alex Forencich
+  1422.00ns INFO     cocotb.tpu_top.m_axi               https://github.com/alexforencich/cocotbext-axi
+  1422.00ns INFO     cocotb.tpu_top.m_axi               Reset de-asserted
+  1422.00ns INFO     cocotb.tpu_top.m_axi               Reset de-asserted
+  1422.00ns INFO     cocotb.tpu_top.m_axi               Reset de-asserted
+  1422.00ns INFO     cocotb.tpu_top.m_axi               AXI slave model configuration:
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 Address width: 32 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 ID width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 Byte size: 8 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 Data width: 64 bits (8 bytes)
+  1422.00ns INFO     cocotb.tpu_top.m_axi               AXI slave model signals:
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 awaddr width: 32 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 awburst width: 2 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 awcache: not present
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 awid width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 awlen width: 8 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 awlock: not present
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 awprot: not present
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 awqos: not present
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 awready width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 awregion: not present
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 awsize width: 3 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 awuser: not present
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 awvalid width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 wdata width: 64 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 wlast width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 wready width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 wstrb width: 8 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 wuser: not present
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 wvalid width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 bid width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 bready width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 bresp width: 2 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 buser: not present
+  1422.00ns INFO     cocotb.tpu_top.m_axi                 bvalid width: 1 bits
+  1422.00ns INFO     cocotb.tpu_top.m_axi               Reset de-asserted
+  8591.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001000 arlen: 15 arsize: 3 arprot: 0
+  9111.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001080 arlen: 15 arsize: 3 arprot: 0
+  9761.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001110 arlen: 15 arsize: 3 arprot: 0
+ 10281.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001190 arlen: 15 arsize: 3 arprot: 0
+ 10791.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001210 arlen: 15 arsize: 3 arprot: 0
+ 11301.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001290 arlen: 15 arsize: 3 arprot: 0
+ 11811.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001310 arlen: 15 arsize: 3 arprot: 0
+ 12321.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001390 arlen: 15 arsize: 3 arprot: 0
+ 12831.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001410 arlen: 15 arsize: 3 arprot: 0
+ 13341.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001490 arlen: 15 arsize: 3 arprot: 0
+ 13851.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001510 arlen: 15 arsize: 3 arprot: 0
+ 14361.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001590 arlen: 15 arsize: 3 arprot: 0
+ 14871.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001610 arlen: 15 arsize: 3 arprot: 0
+ 15381.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001690 arlen: 15 arsize: 3 arprot: 0
+ 15891.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001710 arlen: 15 arsize: 3 arprot: 0
+ 16401.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001790 arlen: 15 arsize: 3 arprot: 0
+ 16911.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001810 arlen: 15 arsize: 3 arprot: 0
+ 17421.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001890 arlen: 15 arsize: 3 arprot: 0
+ 18071.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001920 arlen: 15 arsize: 3 arprot: 0
+ 18591.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000019a0 arlen: 15 arsize: 3 arprot: 0
+ 19101.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001a20 arlen: 15 arsize: 3 arprot: 0
+ 19611.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001aa0 arlen: 15 arsize: 3 arprot: 0
+ 20121.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001b20 arlen: 15 arsize: 3 arprot: 0
+ 20631.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001ba0 arlen: 15 arsize: 3 arprot: 0
+ 21141.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001c20 arlen: 15 arsize: 3 arprot: 0
+ 21651.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001ca0 arlen: 15 arsize: 3 arprot: 0
+ 22161.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001d20 arlen: 15 arsize: 3 arprot: 0
+ 22671.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001da0 arlen: 15 arsize: 3 arprot: 0
+ 23181.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001e20 arlen: 15 arsize: 3 arprot: 0
+ 23691.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001ea0 arlen: 15 arsize: 3 arprot: 0
+ 24201.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001f20 arlen: 15 arsize: 3 arprot: 0
+ 24591.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001fa0 arlen: 11 arsize: 3 arprot: 0
+ 25071.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002000 arlen: 15 arsize: 3 arprot: 0
+ 25581.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002080 arlen: 15 arsize: 3 arprot: 0
+ 25881.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002100 arlen: 3 arsize: 3 arprot: 0
+ 35531.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002130 arlen: 2 arsize: 3 arprot: 0
+ 35801.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002158 arlen: 2 arsize: 3 arprot: 0
+ 39551.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x00002180 awlen: 15 awsize: 3 awprot: 0
+ 40031.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x00002200 awlen: 15 awsize: 3 awprot: 0
+ 40381.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002290 arlen: 3 arsize: 3 arprot: 0
+ 47161.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000022c0 arlen: 7 arsize: 3 arprot: 0
+ 50451.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x000022c0 awlen: 7 awsize: 3 awprot: 0
+ 50701.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002310 arlen: 11 arsize: 3 arprot: 0
+ 51241.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002380 arlen: 15 arsize: 3 arprot: 0
+ 51761.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002400 arlen: 15 arsize: 3 arprot: 0
+ 52271.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002480 arlen: 15 arsize: 3 arprot: 0
+ 52781.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002500 arlen: 15 arsize: 3 arprot: 0
+ 53291.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002580 arlen: 15 arsize: 3 arprot: 0
+ 53801.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002600 arlen: 15 arsize: 3 arprot: 0
+ 54311.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002680 arlen: 15 arsize: 3 arprot: 0
+ 54821.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002700 arlen: 15 arsize: 3 arprot: 0
+ 55331.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002780 arlen: 15 arsize: 3 arprot: 0
+ 55841.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002800 arlen: 15 arsize: 3 arprot: 0
+ 56351.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002880 arlen: 15 arsize: 3 arprot: 0
+ 56861.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002900 arlen: 15 arsize: 3 arprot: 0
+ 57371.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002980 arlen: 15 arsize: 3 arprot: 0
+ 57881.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002a00 arlen: 15 arsize: 3 arprot: 0
+ 58391.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002a80 arlen: 15 arsize: 3 arprot: 0
+ 58901.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002b00 arlen: 15 arsize: 3 arprot: 0
+ 59551.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002b90 arlen: 15 arsize: 3 arprot: 0
+ 60071.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002c10 arlen: 15 arsize: 3 arprot: 0
+ 60581.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002c90 arlen: 15 arsize: 3 arprot: 0
+ 61091.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002d10 arlen: 15 arsize: 3 arprot: 0
+ 61601.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002d90 arlen: 15 arsize: 3 arprot: 0
+ 62111.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002e10 arlen: 15 arsize: 3 arprot: 0
+ 71141.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002ea0 arlen: 2 arsize: 3 arprot: 0
+ 71411.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002ec8 arlen: 1 arsize: 3 arprot: 0
+ 73411.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x00002ee8 awlen: 11 awsize: 3 awprot: 0
+ 73721.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002f58 arlen: 1 arsize: 3 arprot: 0
+ 76441.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002f78 arlen: 2 arsize: 3 arprot: 0
+ 77831.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x00002f78 awlen: 2 awsize: 3 awprot: 0
+ 78021.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002fa0 arlen: 11 arsize: 3 arprot: 0
+ 78251.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003000 arlen: 7 arsize: 3 arprot: 0
+ 78801.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003050 arlen: 15 arsize: 3 arprot: 0
+ 79321.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000030d0 arlen: 15 arsize: 3 arprot: 0
+ 79831.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003150 arlen: 15 arsize: 3 arprot: 0
+ 80341.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000031d0 arlen: 15 arsize: 3 arprot: 0
+ 80851.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003250 arlen: 15 arsize: 3 arprot: 0
+ 81361.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000032d0 arlen: 15 arsize: 3 arprot: 0
+ 81871.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003350 arlen: 15 arsize: 3 arprot: 0
+ 82381.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000033d0 arlen: 15 arsize: 3 arprot: 0
+ 82891.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003450 arlen: 15 arsize: 3 arprot: 0
+ 83401.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000034d0 arlen: 15 arsize: 3 arprot: 0
+ 84051.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003560 arlen: 15 arsize: 3 arprot: 0
+ 84571.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000035e0 arlen: 15 arsize: 3 arprot: 0
+ 85081.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003660 arlen: 15 arsize: 3 arprot: 0
+ 85591.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000036e0 arlen: 15 arsize: 3 arprot: 0
+ 86101.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003760 arlen: 15 arsize: 3 arprot: 0
+ 86611.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000037e0 arlen: 15 arsize: 3 arprot: 0
+ 87121.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003860 arlen: 15 arsize: 3 arprot: 0
+ 87631.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000038e0 arlen: 15 arsize: 3 arprot: 0
+ 88141.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003960 arlen: 15 arsize: 3 arprot: 0
+ 88651.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000039e0 arlen: 15 arsize: 3 arprot: 0
+ 89161.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003a60 arlen: 15 arsize: 3 arprot: 0
+ 89671.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003ae0 arlen: 15 arsize: 3 arprot: 0
+ 90181.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003b60 arlen: 15 arsize: 3 arprot: 0
+ 90691.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003be0 arlen: 15 arsize: 3 arprot: 0
+ 91201.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003c60 arlen: 15 arsize: 3 arprot: 0
+ 91711.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003ce0 arlen: 15 arsize: 3 arprot: 0
+101061.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003d70 arlen: 1 arsize: 3 arprot: 0
+101301.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003d90 arlen: 2 arsize: 3 arprot: 0
+104031.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x00003db8 awlen: 15 awsize: 3 awprot: 0
+104261.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x00003e38 awlen: 3 awsize: 3 awprot: 0
+104461.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003e68 arlen: 3 arsize: 3 arprot: 0
+108841.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003e98 arlen: 4 arsize: 3 arprot: 0
+110991.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x00003e98 awlen: 4 awsize: 3 awprot: 0
+111201.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003ed0 arlen: 7 arsize: 3 arprot: 0
+111621.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003f20 arlen: 15 arsize: 3 arprot: 0
+112021.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003fa0 arlen: 11 arsize: 3 arprot: 0
+112501.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004000 arlen: 15 arsize: 3 arprot: 0
+113011.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004080 arlen: 15 arsize: 3 arprot: 0
+113521.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004100 arlen: 15 arsize: 3 arprot: 0
+114031.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004180 arlen: 15 arsize: 3 arprot: 0
+114541.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004200 arlen: 15 arsize: 3 arprot: 0
+115051.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004280 arlen: 15 arsize: 3 arprot: 0
+115561.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004300 arlen: 15 arsize: 3 arprot: 0
+116071.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004380 arlen: 15 arsize: 3 arprot: 0
+116361.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004400 arlen: 3 arsize: 3 arprot: 0
+116841.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004430 arlen: 15 arsize: 3 arprot: 0
+117361.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000044b0 arlen: 15 arsize: 3 arprot: 0
+117871.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004530 arlen: 15 arsize: 3 arprot: 0
+118381.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000045b0 arlen: 15 arsize: 3 arprot: 0
+118891.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004630 arlen: 15 arsize: 3 arprot: 0
+119401.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000046b0 arlen: 15 arsize: 3 arprot: 0
+128251.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004740 arlen: 1 arsize: 3 arprot: 0
+128491.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004760 arlen: 1 arsize: 3 arprot: 0
+129951.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x00004780 awlen: 7 awsize: 3 awprot: 0
+130201.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000047d0 arlen: 1 arsize: 3 arprot: 0
+132021.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000047f0 arlen: 1 arsize: 3 arprot: 0
+132991.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x000047f0 awlen: 1 awsize: 3 awprot: 0
+133831.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001000 arlen: 15 arsize: 3 arprot: 0
+134351.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001080 arlen: 15 arsize: 3 arprot: 0
+135001.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001110 arlen: 15 arsize: 3 arprot: 0
+135521.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001190 arlen: 15 arsize: 3 arprot: 0
+136031.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001210 arlen: 15 arsize: 3 arprot: 0
+136541.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001290 arlen: 15 arsize: 3 arprot: 0
+137051.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001310 arlen: 15 arsize: 3 arprot: 0
+137561.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001390 arlen: 15 arsize: 3 arprot: 0
+138071.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001410 arlen: 15 arsize: 3 arprot: 0
+138581.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001490 arlen: 15 arsize: 3 arprot: 0
+139091.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001510 arlen: 15 arsize: 3 arprot: 0
+139601.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001590 arlen: 15 arsize: 3 arprot: 0
+140111.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001610 arlen: 15 arsize: 3 arprot: 0
+140621.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001690 arlen: 15 arsize: 3 arprot: 0
+141131.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001710 arlen: 15 arsize: 3 arprot: 0
+141641.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001790 arlen: 15 arsize: 3 arprot: 0
+142151.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001810 arlen: 15 arsize: 3 arprot: 0
+142661.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001890 arlen: 15 arsize: 3 arprot: 0
+143311.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001920 arlen: 15 arsize: 3 arprot: 0
+143831.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000019a0 arlen: 15 arsize: 3 arprot: 0
+144341.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001a20 arlen: 15 arsize: 3 arprot: 0
+144851.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001aa0 arlen: 15 arsize: 3 arprot: 0
+145361.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001b20 arlen: 15 arsize: 3 arprot: 0
+145871.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001ba0 arlen: 15 arsize: 3 arprot: 0
+146381.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001c20 arlen: 15 arsize: 3 arprot: 0
+146891.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001ca0 arlen: 15 arsize: 3 arprot: 0
+147401.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001d20 arlen: 15 arsize: 3 arprot: 0
+147911.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001da0 arlen: 15 arsize: 3 arprot: 0
+148421.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001e20 arlen: 15 arsize: 3 arprot: 0
+148931.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001ea0 arlen: 15 arsize: 3 arprot: 0
+149441.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001f20 arlen: 15 arsize: 3 arprot: 0
+149831.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00001fa0 arlen: 11 arsize: 3 arprot: 0
+150311.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002000 arlen: 15 arsize: 3 arprot: 0
+150821.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002080 arlen: 15 arsize: 3 arprot: 0
+151111.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002100 arlen: 3 arsize: 3 arprot: 0
+160771.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002130 arlen: 2 arsize: 3 arprot: 0
+161041.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002158 arlen: 2 arsize: 3 arprot: 0
+164791.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x00002180 awlen: 15 awsize: 3 awprot: 0
+165271.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x00002200 awlen: 15 awsize: 3 awprot: 0
+165641.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002290 arlen: 3 arsize: 3 arprot: 0
+172421.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000022c0 arlen: 7 arsize: 3 arprot: 0
+175711.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x000022c0 awlen: 7 awsize: 3 awprot: 0
+175961.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002310 arlen: 11 arsize: 3 arprot: 0
+176501.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002380 arlen: 15 arsize: 3 arprot: 0
+177021.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002400 arlen: 15 arsize: 3 arprot: 0
+177531.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002480 arlen: 15 arsize: 3 arprot: 0
+178041.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002500 arlen: 15 arsize: 3 arprot: 0
+178551.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002580 arlen: 15 arsize: 3 arprot: 0
+179061.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002600 arlen: 15 arsize: 3 arprot: 0
+179571.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002680 arlen: 15 arsize: 3 arprot: 0
+180081.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002700 arlen: 15 arsize: 3 arprot: 0
+180591.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002780 arlen: 15 arsize: 3 arprot: 0
+181101.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002800 arlen: 15 arsize: 3 arprot: 0
+181611.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002880 arlen: 15 arsize: 3 arprot: 0
+182121.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002900 arlen: 15 arsize: 3 arprot: 0
+182631.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002980 arlen: 15 arsize: 3 arprot: 0
+183141.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002a00 arlen: 15 arsize: 3 arprot: 0
+183651.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002a80 arlen: 15 arsize: 3 arprot: 0
+184161.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002b00 arlen: 15 arsize: 3 arprot: 0
+184811.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002b90 arlen: 15 arsize: 3 arprot: 0
+185331.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002c10 arlen: 15 arsize: 3 arprot: 0
+185841.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002c90 arlen: 15 arsize: 3 arprot: 0
+186351.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002d10 arlen: 15 arsize: 3 arprot: 0
+186861.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002d90 arlen: 15 arsize: 3 arprot: 0
+187371.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002e10 arlen: 15 arsize: 3 arprot: 0
+196401.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002ea0 arlen: 2 arsize: 3 arprot: 0
+196671.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002ec8 arlen: 1 arsize: 3 arprot: 0
+198671.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x00002ee8 awlen: 11 awsize: 3 awprot: 0
+198981.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002f58 arlen: 1 arsize: 3 arprot: 0
+201701.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002f78 arlen: 2 arsize: 3 arprot: 0
+203091.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x00002f78 awlen: 2 awsize: 3 awprot: 0
+203281.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00002fa0 arlen: 11 arsize: 3 arprot: 0
+203511.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003000 arlen: 7 arsize: 3 arprot: 0
+204061.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003050 arlen: 15 arsize: 3 arprot: 0
+204581.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000030d0 arlen: 15 arsize: 3 arprot: 0
+205091.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003150 arlen: 15 arsize: 3 arprot: 0
+205601.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000031d0 arlen: 15 arsize: 3 arprot: 0
+206111.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003250 arlen: 15 arsize: 3 arprot: 0
+206621.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000032d0 arlen: 15 arsize: 3 arprot: 0
+207131.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003350 arlen: 15 arsize: 3 arprot: 0
+207641.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000033d0 arlen: 15 arsize: 3 arprot: 0
+208151.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003450 arlen: 15 arsize: 3 arprot: 0
+208661.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000034d0 arlen: 15 arsize: 3 arprot: 0
+209311.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003560 arlen: 15 arsize: 3 arprot: 0
+209831.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000035e0 arlen: 15 arsize: 3 arprot: 0
+210341.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003660 arlen: 15 arsize: 3 arprot: 0
+210851.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000036e0 arlen: 15 arsize: 3 arprot: 0
+211361.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003760 arlen: 15 arsize: 3 arprot: 0
+211871.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000037e0 arlen: 15 arsize: 3 arprot: 0
+212381.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003860 arlen: 15 arsize: 3 arprot: 0
+212891.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000038e0 arlen: 15 arsize: 3 arprot: 0
+213401.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003960 arlen: 15 arsize: 3 arprot: 0
+213911.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000039e0 arlen: 15 arsize: 3 arprot: 0
+214421.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003a60 arlen: 15 arsize: 3 arprot: 0
+214931.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003ae0 arlen: 15 arsize: 3 arprot: 0
+215441.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003b60 arlen: 15 arsize: 3 arprot: 0
+215951.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003be0 arlen: 15 arsize: 3 arprot: 0
+216461.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003c60 arlen: 15 arsize: 3 arprot: 0
+216971.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003ce0 arlen: 15 arsize: 3 arprot: 0
+226321.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003d70 arlen: 1 arsize: 3 arprot: 0
+226561.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003d90 arlen: 2 arsize: 3 arprot: 0
+229291.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x00003db8 awlen: 15 awsize: 3 awprot: 0
+229531.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x00003e38 awlen: 3 awsize: 3 awprot: 0
+229741.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003e68 arlen: 3 arsize: 3 arprot: 0
+234121.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003e98 arlen: 4 arsize: 3 arprot: 0
+236271.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x00003e98 awlen: 4 awsize: 3 awprot: 0
+236481.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003ed0 arlen: 7 arsize: 3 arprot: 0
+236901.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003f20 arlen: 15 arsize: 3 arprot: 0
+237301.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00003fa0 arlen: 11 arsize: 3 arprot: 0
+237781.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004000 arlen: 15 arsize: 3 arprot: 0
+238291.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004080 arlen: 15 arsize: 3 arprot: 0
+238801.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004100 arlen: 15 arsize: 3 arprot: 0
+239311.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004180 arlen: 15 arsize: 3 arprot: 0
+239821.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004200 arlen: 15 arsize: 3 arprot: 0
+240331.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004280 arlen: 15 arsize: 3 arprot: 0
+240841.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004300 arlen: 15 arsize: 3 arprot: 0
+241351.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004380 arlen: 15 arsize: 3 arprot: 0
+241651.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004400 arlen: 3 arsize: 3 arprot: 0
+242121.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004430 arlen: 15 arsize: 3 arprot: 0
+242641.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000044b0 arlen: 15 arsize: 3 arprot: 0
+243151.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004530 arlen: 15 arsize: 3 arprot: 0
+243661.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000045b0 arlen: 15 arsize: 3 arprot: 0
+244171.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004630 arlen: 15 arsize: 3 arprot: 0
+244681.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000046b0 arlen: 15 arsize: 3 arprot: 0
+253531.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004740 arlen: 1 arsize: 3 arprot: 0
+253771.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x00004760 arlen: 1 arsize: 3 arprot: 0
+255231.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x00004780 awlen: 7 awsize: 3 awprot: 0
+255481.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000047d0 arlen: 1 arsize: 3 arprot: 0
+257301.00ns INFO     cocotb.tpu_top.m_axi               Read burst arid: 0x0 araddr: 0x000047f0 arlen: 1 arsize: 3 arprot: 0
+258271.00ns INFO     cocotb.tpu_top.m_axi               Write burst awid: 0x0 awaddr: 0x000047f0 awlen: 1 awsize: 3 awprot: 0
+258992.00ns INFO     cocotb.regression                  test_top.test_flagship_dma_roundtrip passed
+258992.00ns INFO     cocotb.regression                  **********************************************************************************************
+                                                        ** TEST                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************
+                                                        ** test_top.test_ddr_load_matmul_1x1      PASS        1371.00           0.01     165573.69  **
+                                                        ** test_top.test_flagship_dma_roundtrip   PASS      257621.00           1.17     220406.25  **
+                                                        **********************************************************************************************
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                     258992.00           1.18     219926.34  **
+                                                        **********************************************************************************************
+- (null):0: Verilog $finish
+make: Leaving directory '/home/arnav-panjla/Desktop/Codes/ToDo/serious_todo/FPGA_projects/05-mini-tpu/verification/top'
