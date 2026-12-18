@@ -73,7 +73,7 @@ def main() -> None:
     load_b = encode_load(0, 0x1000, 0, 128)
     assert unpack(load_b) == (0x01, 0, 128, 0, 0, 0x1000, 0)
     round_trip(load_b)
-    round_trip(encode_store(2, 0x3000, 4, 256))
+    round_trip(encode_store(2, 0x3000, 8, 256))
     round_trip(encode_matmul(8, 8, 16, rows=8, cols=8))
     round_trip(encode_matmul_acc(2, 3, 4, 1, 2, 8, rows=8, cols=8))
     round_trip(encode_add_bias(4, 4, 0, 0, rows=8, cols=8))
@@ -98,6 +98,10 @@ def main() -> None:
         raise SystemExit(f"accepted illegal program: {call}")
 
     rejects_insn = (
+        lambda: encode_load(0, 1, 0, 8),
+        lambda: encode_store(0, 0, 1, 8),
+        lambda: encode_load(0, 0, 0, 7),
+        lambda: encode_load(0, 0xfffffff8, 0, 16),
         lambda: encode_load(4, 0, 0, 1),
         lambda: encode_load(0, 0, 0, 0),
         lambda: encode_load(0, 0, 32768, 1),
@@ -116,9 +120,9 @@ def main() -> None:
         raise SystemExit(f"accepted illegal: {call}")
 
     wide = {**isa, "scalars": {"cap_a": 70000}}
-    big = encode_load(0, 0, 0, (1 << 16) + 255, isa=wide)
-    assert disassemble(big)["nbytes"] == (1 << 16) + 255
-    assert encode_load(0, 0, 0, (1 << 16) + 255, isa=wide) == big
+    big = encode_load(0, 0, 0, (1 << 16) + 256, isa=wide)
+    assert disassemble(big)["nbytes"] == (1 << 16) + 256
+    assert encode_load(0, 0, 0, (1 << 16) + 256, isa=wide) == big
     print("isa ok")
 
 

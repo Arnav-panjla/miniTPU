@@ -328,3 +328,51 @@ async def g24_chained_matmul_postprocess(dut):
         assert signed == exp, (row, col, signed, exp)
 
     check_inactive(mem, c_base, m, n, inactive_before)
+
+@cocotb.test()
+async def flagship_local_memory(dut):
+    """Full 13x259x11 reduction with intermediate sums and guarded outputs."""
+    from sw.workloads.flagship import build_workload
+    work = build_workload()
+    cocotb.start_soon(Clock(dut.clk, 10, unit='ns').start())
+    mem = Mem()
+    await reset_top(dut, mem)
+    for row in range(0, 13, R):
+        for col in range(0, 11, C):
+            m, n = min(R, 13-row), min(C, 11-col)
+            c_base, o_base, bias_base = 64, 64, 3072
+            for region, base, length in ((2,c_base-8,m*n*4+16),(3,o_base-8,m*n+16)):
+                mem.buf[region][base:base+length] = bytes([POISON])*length
+                await write_span(dut, mem, region, base, length)
+            for offset in (0, 256):
+                k = min(256,259-offset)
+                aa = [r[offset:offset+k] for r in work['a'][row:row+m]]
+                ww = [r[col:col+n] for r in work['w'][offset:offset+k]]
+                load_mat(mem,0,0,aa,k)
+                load_mat(mem,1,0,ww,n)
+                # Poison bytes beyond the active packed operands.
+                for region, count in ((0,m*k),(1,k*n)):
+                    mem.buf[region][count:count+8] = bytes([POISON])*8
+                    await write_span(dut,mem,region,0,count+8)
+                await run_cmp(dut,op=int(offset != 0),a_base=0,w_base=0,c_base=c_base,m=m,n=n,k=k)
+                for i in range(m):
+                    for j in range(n):
+                        expected = sum(work['a'][row+i][p]*work['w'][p][col+j] for p in range(offset+k)) & 0xffffffff
+                        assert await read_acc_hw(dut,mem,c_base,i,j,n) == expected
+            for j in range(n):
+                mem.write_i32(1,bias_base+4*j,work['bias'][col+j])
+            await write_span(dut,mem,1,bias_base,4*n)
+            await run_vec(dut,op=VEC_OP_ADD_BIAS,m=m,n=n,acc_base=c_base,other_base=bias_base)
+            await run_vec(dut,op=VEC_OP_RELU,m=m,n=n,acc_base=c_base,other_base=0)
+            await run_vec(dut,op=VEC_OP_REQUANT,m=m,n=n,acc_base=c_base,other_base=o_base,multiplier=work['multiplier'],shift=work['shift'])
+            for i in range(m):
+                for j in range(n):
+                    word = (sum(work['a'][row+i][p]*work['w'][p][col+j] for p in range(259))+work['bias'][col+j]) & 0xffffffff
+                    signed = word-(1<<32) if word & (1<<31) else word
+                    product = max(0,signed)*work['multiplier']
+                    shift = work['shift']
+                    expected = min(127,(product+(1<<(shift-1)))>>shift if shift else product)
+                    assert await read_byte_host(dut,mem,3,o_base+i*n+j) == expected
+            for region,base,count in ((2,c_base,4*m*n),(3,o_base,m*n)):
+                for address in list(range(base-8,base))+list(range(base+count,base+count+8)):
+                    assert await read_byte_host(dut,mem,region,address) == POISON

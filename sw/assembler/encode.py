@@ -173,6 +173,10 @@ def _encode_dma(
     flags = region
     if not (0 <= ext <= 0xFFFFFFFF and 0 <= local <= 0xFFFFFFFF):
         raise IsaError("offset")
+    if (ext | local | nbytes) & 7:
+        raise IsaError("DMA alignment")
+    if ext + nbytes > 1 << 32:
+        raise IsaError("external range")
     cap = limits[_REGION_CAPS[region]]
     if local + nbytes > cap:
         raise IsaError("range")

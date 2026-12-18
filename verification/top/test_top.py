@@ -12,7 +12,7 @@ from pathlib import Path
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import RisingEdge, Timer
+from cocotb.triggers import RisingEdge, FallingEdge, Timer
 from cocotbext.axi import AxiReadBus, AxiWriteBus
 from cocotbext.axi.axi_ram import AxiRamRead, AxiRamWrite
 from cocotbext.axi.memory import Memory
@@ -131,11 +131,11 @@ async def write_instruction(dut, pc: int, blob: bytes):
         await axi_write(dut, base + lane * 4, word)
 
 
-async def setup_axi_mem(dut):
+async def setup_axi_mem(dut, stalls=False):
     mem = Memory(MEM_SIZE)
     rbus = AxiReadBus.from_prefix(dut, "m_axi")
     wbus = AxiWriteBus.from_prefix(dut, "m_axi")
-    AxiRamRead(
+    reader = AxiRamRead(
         bus=rbus,
         clock=dut.clk,
         reset=dut.rst_n,
@@ -143,7 +143,7 @@ async def setup_axi_mem(dut):
         size=mem.size,
         mem=mem.mem,
     )
-    AxiRamWrite(
+    writer = AxiRamWrite(
         bus=wbus,
         clock=dut.clk,
         reset=dut.rst_n,
@@ -151,6 +151,11 @@ async def setup_axi_mem(dut):
         size=mem.size,
         mem=mem.mem,
     )
+    if stalls:
+        from itertools import cycle
+        reader.r_channel.set_pause_generator(cycle([0, 0, 1, 0, 1]))
+        writer.w_channel.set_pause_generator(cycle([0, 1, 0, 0]))
+        writer.b_channel.set_pause_generator(cycle([0, 0, 1]))
     return mem
 
 
@@ -225,3 +230,89 @@ async def test_ddr_load_matmul_1x1(dut):
 
     acc = await host_read_acc(dut, 0)
     assert acc == 6, f"wrapped INT32 product expected 6, got {acc}"
+
+def scalar_expected(work):
+    raw, output = [], []
+    for i, row in enumerate(work['a']):
+        raw_row, out_row = [], []
+        for j in range(len(work['w'][0])):
+            word = sum(row[k] * work['w'][k][j] for k in range(len(row))) & 0xffffffff
+            raw_row.append(word)
+            biased = (word + work['bias'][j]) & 0xffffffff
+            signed = biased - (1 << 32) if biased & (1 << 31) else biased
+            product = max(0, signed) * work['multiplier']
+            shift = work['shift']
+            rounded = (product + (1 << (shift - 1))) >> shift if shift else product
+            out_row.append(min(127, rounded))
+        raw.append(raw_row)
+        output.append(out_row)
+    return raw, output
+
+
+async def count_axi_bytes(dut, counts):
+    while True:
+        await FallingEdge(dut.clk)
+        read = int(dut.m_axi_rvalid.value) and int(dut.m_axi_rready.value)
+        write = int(dut.m_axi_wvalid.value) and int(dut.m_axi_wready.value)
+        strobes = int(dut.m_axi_wstrb.value)
+        await RisingEdge(dut.clk)
+        counts[0] += 8 * read
+        counts[1] += strobes.bit_count() * write
+
+
+@cocotb.test()
+async def test_flagship_dma_roundtrip(dut):
+    """13x259x11, all tiles and K chunks, real DMA STORE, two launches."""
+    from sw.workloads.flagship import build_workload, gather_output
+    assert (R, C) == (8, 8), 'flagship requires the baseline 8x8 array'
+    work = build_workload()
+    raw, expected = scalar_expected(work)
+    cocotb.start_soon(Clock(dut.clk, CLK_NS, unit='ns').start())
+    _idle_lite(dut)
+    _idle_c3(dut)
+    dut.rst_n.value = 0
+    await Timer(50, unit='ns')
+    dut.rst_n.value = 1
+    await tick(dut)
+    mem = await setup_axi_mem(dut, stalls=True)
+    counts = [0, 0]
+    monitor = cocotb.start_soon(count_axi_bytes(dut, counts))
+    for pc, blob in enumerate(work['program']):
+        await write_instruction(dut, pc, blob)
+    await axi_write(dut, A_PROG, len(work['program']))
+    await axi_write(dut, 0x2c, work['multiplier'])
+    await axi_write(dut, 0x30, work['shift'])
+    reports = []
+    for launch in range(2):
+        mem.mem[:len(work['memory'])] = work['memory']
+        before = bytes(mem.mem[:len(work['memory'])])
+        byte_start = counts.copy()
+        await axi_write(dut, A_CTRL, 1)
+        await wait_done(dut)
+        image = bytearray(mem.mem[:len(work['memory'])])
+        assert gather_output(image, work) == expected
+        guards = bytearray(image)
+        for desc in work['outputs']:
+            for i in range(desc['m']):
+                for j in range(desc['n']):
+                    pos = desc['raw_ext'] + 4 * (i * desc['n'] + j)
+                    assert int.from_bytes(image[pos:pos+4], 'little') == raw[desc['row']+i][desc['col']+j]
+            for base, length in ((desc['ext'], desc['nbytes']), (desc['raw_ext'], desc['raw_nbytes'])):
+                guards[base:base+length] = before[base:base+length]
+        assert guards == before, 'DMA modified bytes outside staging destinations'
+        counters = []
+        for idx in range(9):
+            lo = await axi_read(dut, 0x100 + idx * 8)
+            hi = await axi_read(dut, 0x104 + idx * 8)
+            counters.append(lo | hi << 32)
+        assert counters[1] == len(work['program'])
+        assert counters[2:4] == [37037, 37037]
+        assert counters[4:6] == [counts[i] - byte_start[i] for i in range(2)]
+        assert counters[6] == 1148
+        assert counters[0] >= counters[6]
+        reports.append(dict(launch=launch, counters=counters, outputs=143, correctness='PASS'))
+    monitor.cancel()
+    import json
+    report = Path(os.environ.get('DEMO_REPORT', 'sim_build/top/flagship.json'))
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(json.dumps({'shape': [13,259,11], 'runs': reports}, indent=2)+'\n')
