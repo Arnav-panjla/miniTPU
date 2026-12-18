@@ -5,7 +5,7 @@ PYTHON := $(PORTFOLIO)/.venv/bin/python
 
 # Keep one Verilator build active even under make -j.
 .NOTPARALLEL:
-.PHONY: smoke gen numeric lint sim-pe sim-1x1 sim-4x4 sim-8x8 formal-pe
+.PHONY: smoke gen numeric lint sim-pe sim-1x1 sim-4x4 sim-8x8 formal-pe test-g2 test-g3 regression verify-manifest demo demo-g2
 
 smoke: numeric lint sim-pe sim-1x1 sim-4x4 sim-8x8
 
@@ -32,3 +32,28 @@ sim-8x8:
 
 formal-pe:
 	sby -f verification/formal/tpu_pe.sby
+
+test-g2:
+	$(MAKE) -C verification/memory
+	$(MAKE) -C verification/compute
+	$(MAKE) -C verification/vec
+	$(MAKE) -C verification/integ
+
+test-g3:
+	$(MAKE) -C verification/seq
+	$(MAKE) -C verification/csr
+	$(MAKE) -C verification/dma
+	$(MAKE) -C verification/top
+
+regression: smoke formal-pe test-g2 test-g3
+
+demo-g2:
+	$(MAKE) -C verification/integ
+
+demo:
+	$(MAKE) -C verification/top
+
+MANIFEST ?= $(ROOT)/.source-manifest.sha256
+
+verify-manifest:
+	$(PYTHON) scripts/verify_manifest.py "$(MANIFEST)"
