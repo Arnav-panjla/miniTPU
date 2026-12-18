@@ -1,91 +1,106 @@
 # MiniTPU
 
-Output-stationary signed INT8 matrix unit, checked in simulation.
+Programmable 8×8 signed INT8 accelerator, checked in simulation.
 
-This directory is gate G0 (the frozen contract) and gate G1 (the array). It contains a processing element, a skew network, an R×C array, a scalar golden, and a 128-bit `MATMUL` encoder. Scratchpads, the sequencer, DMA, the compiler, synthesis, and multi-core are specified under [`docs/spec/`](docs/spec/README.md) and are later gates.
+The tree has a processing element, an output-stationary array, a banked scratchpad, a tile loader, a sequential vector unit, a 128-bit instruction sequencer, AXI-Lite control registers, and an adapter around the existing P04 DMA. A one-instruction program has been run on the integrated top. The 13×259 flagship, a full compiler, and place-and-route have not.
 
-[Overview](#overview) • [Status](#status) • [Array](#array) • [Layout](#layout) • [Prerequisites](#prerequisites) • [Run the checks](#run-the-checks) • [Encode a MATMUL](#encode-a-matmul) • [Read next](#read-next)
+[Overview](#overview) • [Status](#status) • [Array](#array) • [Layout](#layout) • [Prerequisites](#prerequisites) • [Run the checks](#run-the-checks) • [Encode a program](#encode-a-program) • [Read next](#read-next)
 
 > [!IMPORTANT]
-> `make smoke` is a local Verilator and cocotb result. Timing, area, and board numbers are outside that result. Signed simulation evidence lives in [`engineering/CLAIMS.md`](engineering/CLAIMS.md) and names the commit it covers.
+> A green local run is a simulation result. It is not timing, area, or a board measurement. Signed claims and their limits are in [`engineering/CLAIMS.md`](engineering/CLAIMS.md) and [`engineering/STATE.md`](engineering/STATE.md). Each entry names the commit it covers.
 
 ## Overview
 
-MiniTPU is an inference-first tensor accelerator. The programme goal is a programmable single-core RTL accelerator for tiled INT8 GEMM, a cycle model, a small compiler, a synthesis flow, and a two-core study. This tree stops at the compute array.
+MiniTPU tiles `C[m, n] += A[m, k] × W[k, n]`. Activations and weights are signed INT8. The accumulator is wrapping INT32. The array is output-stationary: activations move east, weights move south, and the partial stays in the PE.
 
 What runs today:
 
-- Scalar golden for one signed INT8 tile, in [`model/golden/matmul.py`](model/golden/matmul.py). It is written by hand and is the scoreboard for the RTL.
-- Enabled-step count `K + R + C - 2`, in [`model/cycle/steps.py`](model/cycle/steps.py). Stalls, DMA, fills, and drains are outside that count.
-- Encoder for one `MATMUL` instruction, in [`sw/assembler/encode.py`](sw/assembler/encode.py).
-- RTL: `tpu_pe`, `tpu_skew`, `tpu_mxu`, and `tpu_array` (a sim top that wires skew into the array).
-- `make smoke`: package check, numeric tests, Verilator lint, then PE and 1×1 / 4×4 / 8×8 simulations.
+- Scalar golden in [`model/golden/matmul.py`](model/golden/matmul.py) and vector arithmetic in [`model/golden/vec.py`](model/golden/vec.py). Both are written by hand. RTL is scored against them.
+- Enabled-step count `K + R + C - 2` in [`model/cycle/steps.py`](model/cycle/steps.py). Stalls, DMA, and vector issue are outside that count.
+- Assembler for all nine opcodes in [`sw/assembler/encode.py`](sw/assembler/encode.py).
+- RTL from the PE through [`rtl/top/tpu_top.sv`](rtl/top/tpu_top.sv). The top instantiates the scratchpad, compute controller, vector engine, sequencer, CSR block, and DMA adapter.
+- The DMA adapter instantiates P04 `dma_top` from `../04-axi-dma-controller`. Those sources are not copied and are not edited.
 
-Normative text is [`docs/spec/ARCHITECTURE.md`](docs/spec/ARCHITECTURE.md) and [`docs/spec/ISA_RUNTIME.md`](docs/spec/ISA_RUNTIME.md). Accepted decisions are [ADR-0001](docs/adr/0001-os-int8-pipeline.md) and [ADR-0002](docs/adr/0002-p04-boundary.md).
+Normative text is [`docs/spec/ARCHITECTURE.md`](docs/spec/ARCHITECTURE.md) and [`docs/spec/ISA_RUNTIME.md`](docs/spec/ISA_RUNTIME.md). Accepted decisions are the ADRs under [`docs/adr/`](docs/adr/).
 
 ## Status
 
-| Gate | Covers | State |
+| Gate | What was checked | State |
 | --- | --- | --- |
 | G0 | ISA file, generated package, ADR-0001, ADR-0002 | Contract checks passed |
-| G1 | PE, skew, MXU, golden, step count, `MATMUL` encoder | Bounded regression accepted |
-| G2 | Scratchpad, loader, accumulate, vector | Not started |
-| G3 | CSR, sequencer, DMA adapter, top | Not started |
-| G4–G8 | Compiler, calibration, synthesis, multi-core | Not started |
+| G1 / G1.5 | PE, skew, array, golden, step count, depth-16 PE BMC | Bounded regression accepted |
+| G2.1 | Four-region scratchpad, eight banks, four clients | Passed at reduced capacities |
+| G2.2 | Loader and compute controller, 4×4 | 9/9 cocotb |
+| G2.3 | Bias, ReLU, requant | Passed |
+| G2.4 | 2×2, K=3 chain on one scratchpad | Passed. 13×259 flagship not run |
+| G3.1 | Sequencer, nine opcodes | 10/10 cocotb |
+| G3.2 | AXI-Lite register map | Passed |
+| G3.3 | P04 DMA adapter | Four directed transfers |
+| G3.4 | Integrated top | One 1×1 program, product 6 |
+| G4 | Tiny MLP lowerer | Assembler self-check only. Not run on RTL |
+| G5 | Yosys `synth` of `tpu_top` | 591,540 generic cells at reduced scratchpad sizes. Not 32 KiB, not timing, not place-and-route |
+| G6–G8 | Double buffer, two cores, reproduction | Not started |
 
-The accepted G1 run is commit `9486571106f193c55e5b9b5ee96b23994b87216c`. It covered the PE, 1×1, 4×4, and 8×8 arrays, including an independent pass over all 65,536 signed PE products. Detail and the evidence paths are in [`engineering/STATE.md`](engineering/STATE.md).
+Detail, hashes, and evidence paths are in [`engineering/STATE.md`](engineering/STATE.md). The short version is in [`engineering/ROADMAP.md`](engineering/ROADMAP.md).
+
+> [!WARNING]
+> Performance counters on `tpu_top` are tied to zero. Do not quote a cycle count or a utilization number from this tree. Requant scale is taken from the CSR only when the top drives the vector engine. The sequencer itself still emits a multiplier and shift of zero.
 
 > [!NOTE]
-> G1 compute tests use no bus. The read-only audit of `04-axi-dma-controller` is [ADR-0002](docs/adr/0002-p04-boundary.md). A later adapter is what connects that DMA.
+> The historical G1 evidence directory is keyed by commit `9486571106f193c55e5b9b5ee96b23994b87216c`. That object is not in this git database. [`engineering/evidence/g1/TRACE.md`](engineering/evidence/g1/TRACE.md) records that fact. Later gates do not replace that directory.
 
 ## Array
 
-The tile computes `C[m, n] += A[m, k] × W[k, n]`.
-
 | Item | Contract |
 | --- | --- |
-| Activations, weights | Signed INT8, two's complement, zero point 0. The product is exact: `-128 * -128` is 16384. |
+| Activations, weights | Signed INT8. The product is exact: `-128 * -128` is 16384. |
 | Accumulator | Signed INT32, wrap modulo 2^32. |
-| Dataflow | Output-stationary. Activations move east, weights move south. The PE forwarding registers are the hop. |
-| Skew | Row `i` waits `i` enabled steps. Column `j` waits `j`. Operand `k` is valid at PE `(i, j)` on enabled step `k + i + j`. |
-| Issue window | Always `K + R + C - 2` enabled steps for the physical array, including tail tiles. |
-| Stall | `step == 0` holds PE data, valids, skew registers, and accumulators. Inputs during a stall are ignored. |
-| Clear | `clear` beats `step`. It zeros the accumulator and both forwarded valids. Reset does the same. |
-| Mask | Rows `i >= m` and columns `j >= n` never contribute a product. |
-| Packing | Lane `i` of an 8-bit bus is bits `[i*8 +: 8]`. Accumulator `(i, j)` is bits `[(i*C+j)*32 +: 32]` of `partial`. |
+| Dataflow | Output-stationary. PE forwarding registers are the hop. |
+| Skew | Row `i` waits `i` enabled steps. Column `j` waits `j`. |
+| Issue window | `K + R + C - 2` enabled steps for the physical array. |
+| Stall | `step == 0` holds data, valids, skew state, and accumulators together. |
+| Clear | `clear` beats `step` and zeros the accumulator and both forwarded valids. |
+| Mask | Rows `i >= m` and columns `j >= n` do not contribute a product. |
+| Local memory | A and W 32 KiB, ACC and O 16 KiB. Eight byte banks. Address `a` is bank `a % 8`, row `a / 8`. |
+| Instruction | 128 bits, 256 deep. Opcodes `LOAD`, `STORE`, `MATMUL`, `MATMUL_ACC`, `ADD_BIAS`, `RELU`, `REQUANT`, `SYNC`, `HALT`. |
 
-`R` and `C` are module parameters. Smoke builds 1×1, 4×4, and 8×8. A MAC commits on the rising edge when `step` and both valids are high and `clear` is low.
+`R` and `C` are parameters. The default array is 8×8. Several cocotb runs elaborate a smaller array or smaller scratchpads. Those runs do not fill the 32 KiB memories.
 
 ## Layout
 
 ```text
 rtl/common/tpu_pkg.sv     generated from spec/isa.yaml — do not edit
-rtl/mxu/                  tpu_pe, tpu_skew, tpu_mxu, tpu_array
-model/golden/             scalar INT8 tile
+rtl/mxu/                  PE, skew, array
+rtl/memory/               four-region scratchpad
+rtl/compute/              tile loader and compute controller
+rtl/vec/                  bias, ReLU, requant
+rtl/ctrl/                 sequencer and AXI-Lite CSR
+rtl/dma/                  adapter around P04 dma_top
+rtl/integ/                scratchpad + compute + vector, no DMA
+rtl/top/                  integrated accelerator
+model/golden/             scalar INT8 tile and vector arithmetic
 model/cycle/              enabled-step count
-sw/assembler/             16-byte MATMUL encoder
+sw/assembler/             nine-opcode encoder and disassembler
+sw/compiler/              tiny MLP lowerer
 spec/isa.yaml             opcodes, status codes, capacities
-verification/unit/        numeric checks and the cocotb scoreboard
-scripts/gen_pkg.py        ISA file to SystemVerilog package
+verification/             one cocotb directory per gate
 docs/spec/                programme specification
 docs/adr/                 accepted decisions
-engineering/              state, roadmap, claims, tool manifest, evidence
+engineering/              state, roadmap, claims, evidence
 ```
 
-`spec/isa.yaml` fixes the ABI id `0x4D545055`, `MAX_K` 256, and byte capacities A 32 KiB, W 32 KiB, ACC 16 KiB, O 16 KiB. Opcodes for load, store, bias, ReLU, requant, sync, and halt are named there. This RTL executes none of them.
+Write only inside `05-mini-tpu`. Leave `04-axi-dma-controller` and the other portfolio projects unchanged.
 
 ## Prerequisites
 
-Smoke expects the portfolio virtualenv and OSS CAD Suite one directory above this project. The Makefile prepends both to `PATH`. System Python has no cocotb; leave it unused.
+The Makefile prepends the portfolio virtualenv and OSS CAD Suite, one directory above this project.
 
-| Tool | Where smoke finds it |
+| Tool | Where the Makefile finds it |
 | --- | --- |
 | Python 3.13, cocotb 2.1.0 | `../.venv` |
-| Verilator 5.055 | `../.tools/oss-cad-suite/bin` |
+| Verilator 5.055, SymbiYosys, Yosys | `../.tools/oss-cad-suite/bin` |
 
-Versions were probed on 2026-12-17 and written down in [`engineering/manifests/tools.md`](engineering/manifests/tools.md). Vivado is absent. The OpenROAD image on this machine has not been run from this tree.
-
-Write only inside `05-mini-tpu`. Leave `01-fpga-market-data`, `02-riscv-physical-design`, `03-fpga-design-space-exploration`, `04-axi-dma-controller`, `management/`, and the portfolio `.venv` unchanged.
+Probed versions are in [`engineering/manifests/tools.md`](engineering/manifests/tools.md). Vivado is not installed. OpenROAD has not been run from this tree.
 
 ## Run the checks
 
@@ -93,79 +108,68 @@ From this directory:
 
 ```sh
 make smoke
+make formal-pe
 ```
 
-Smoke runs four steps, in order, and refuses to overlap Verilator builds:
+`make smoke` checks the generated package, runs the numeric tests, lints the array, then simulates the PE and the 1×1, 4×4, and 8×8 arrays. Each array run is 100 randomized tiles across seeds `20261217`–`20261221`, plus directed cases. `make formal-pe` is a depth-16 bounded model check of `tpu_pe` only. It is not a proof of the array.
 
-1. Compares `rtl/common/tpu_pkg.sv` with the bytes `scripts/gen_pkg.py` would emit from `spec/isa.yaml`.
-2. Runs [`verification/unit/test_numeric.py`](verification/unit/test_numeric.py): every INT8 product, INT32 wrap, the step formula, and the assembler round-trip.
-3. Lints the package and `rtl/mxu/*.sv` with Verilator (`--top-module tpu_array`).
-4. Simulates the PE, then 1×1, 4×4, and 8×8 arrays. Each array run is 100 randomized tiles across seeds `20261217`–`20261221`, plus directed cases.
+Gate simulations, each from this directory:
 
-Each configuration writes its own results file:
-
-```text
-verification/unit/sim_build/pe/results.xml
-verification/unit/sim_build/r1c1/results.xml
-verification/unit/sim_build/r4c4/results.xml
-verification/unit/sim_build/r8c8/results.xml
+```sh
+make -C verification/memory
+make -C verification/compute
+make -C verification/vec
+make -C verification/integ
+make -C verification/seq
+make -C verification/csr
+make -C verification/dma
+make -C verification/top
 ```
 
-Copy those files out before you run smoke again. `sim_build/` is gitignored.
+`verification/top` is the integrated program: two DMA loads, a 1×1 MATMUL of bytes 2 and 3, and an accumulator read of 6.
 
-After editing `spec/isa.yaml` or the generator, regenerate the package, then smoke:
+The lowerer self-check does not simulate RTL:
+
+```sh
+../.venv/bin/python sw/compiler/mlp.py
+```
+
+After editing `spec/isa.yaml`, regenerate the package before smoke:
 
 ```sh
 make gen
 make smoke
 ```
 
-Single targets: `make numeric`, `make lint`, `make sim-pe`, `make sim-1x1`, `make sim-4x4`, `make sim-8x8`.
+`sim_build/` directories are generated. Copy results out before the next run.
 
 > [!NOTE]
-> A green smoke on your machine is a local simulation result. [`engineering/CLAIMS.md`](engineering/CLAIMS.md) changes only after an executor and a separate verifier both sign the same source commit.
+> Several gate Makefiles pass smaller `R`, `C`, or capacity parameters. A pass there is not a pass of the full 32 KiB memories or of the 13×259 flagship.
 
-## Encode a MATMUL
+## Encode a program
 
-One instruction is 16 little-endian bytes:
-
-| Bytes | Field |
-| --- | --- |
-| 0 | opcode (`MATMUL` is `0x10`) |
-| 1 | flags (must be 0) |
-| 2–3 | `m`, rows |
-| 4–5 | `n`, columns |
-| 6–7 | `k`, reduction length |
-| 8–11 | `x`: A byte offset in `[15:0]`, W byte offset in `[31:16]` |
-| 12–15 | `y`: ACC byte offset, 4-byte aligned |
-
-An 8×8 tile with `k = 16` and every offset zero is:
+One instruction is 16 little-endian bytes: opcode, flags, `m`, `n`, `k`, `x`, `y`. `MATMUL` is opcode `0x10`. An 8×8 tile with `k = 16` and every offset zero is:
 
 ```text
 10 00 08 00 08 00 10 00 00 00 00 00 00 00 00 00
 ```
 
 ```python
-from sw.assembler.encode import encode_matmul, unpack
+from sw.assembler.encode import encode_halt, encode_matmul, unpack, validate_program
 
 blob = encode_matmul(8, 8, 16, rows=8, cols=8)
 assert unpack(blob) == (0x10, 0, 8, 8, 16, 0, 0)
+validate_program([blob, encode_halt()])
 ```
 
-Run it from this directory with the portfolio interpreter:
-
-```sh
-../.venv/bin/python -c 'from sw.assembler.encode import encode_matmul, unpack; print(unpack(encode_matmul(8, 8, 16, rows=8, cols=8)))'
-```
-
-The encoder rejects non-zero flags, `k` above 256, `m` or `n` above the array, an ACC offset that is not a multiple of 4, and a tile that would pass the end of A, W, or ACC. `MATMUL_ACC`, load, store, and the vector ops are in the ISA and have no encoder path yet.
+`encode_load`, `encode_store`, `encode_matmul_acc`, `encode_add_bias`, `encode_relu`, `encode_requant`, `encode_sync`, and `encode_halt` cover the rest of the ISA. `validate_program` rejects an empty program and a program whose last instruction is not `HALT`. DMA byte count uses instruction field `m` as bits 15:0 and `n` as bits 31:16. Transfers through the adapter must be 8-byte aligned.
 
 ## Read next
 
-- [Architecture contract](docs/spec/ARCHITECTURE.md) — system, memories, and module ports
+- [State](engineering/STATE.md) — signed commits, hashes, and what each gate did not cover
+- [Roadmap](engineering/ROADMAP.md) — gates still open
+- [Architecture](docs/spec/ARCHITECTURE.md) — memories, ports, and the issue window
 - [ISA and CSR map](docs/spec/ISA_RUNTIME.md) — instruction fields and the host register file
 - [ADR-0001](docs/adr/0001-os-int8-pipeline.md) — numeric rules and the output-stationary pipeline
-- [ADR-0002](docs/adr/0002-p04-boundary.md) — what was observed on the existing DMA, and what G1 leaves alone
-- [State](engineering/STATE.md) — the signed G1 run
-- [Roadmap](engineering/ROADMAP.md) — remaining gates
-- [Claims](engineering/CLAIMS.md) — the one simulation claim and its limit
+- [ADR-0002](docs/adr/0002-p04-boundary.md) — the read-only DMA boundary
+- [Yosys stat](engineering/evidence/g5/yosys/stat.txt) — the reduced-capacity cell count the tool printed
