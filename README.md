@@ -2,7 +2,7 @@
 
 Programmable 8×8 signed INT8 accelerator, checked in simulation.
 
-The tree has a processing element, an output-stationary array, a banked scratchpad, a tile loader, a sequential vector unit, a 128-bit instruction sequencer, AXI-Lite control registers, and an adapter around the existing P04 DMA. A one-instruction program has been run on the integrated top. The 13×259 flagship, a full compiler, and place-and-route have not.
+The tree has a processing element, an output-stationary array, a banked scratchpad, a tile loader, a sequential vector unit, a 128-bit instruction sequencer, AXI-Lite control registers, live performance counters, and an adapter around the existing P04 DMA. `make demo` runs a 13×259×11 workload through that DMA path. A full compiler and place-and-route have not.
 
 [Overview](#overview) • [Status](#status) • [Array](#array) • [Layout](#layout) • [Prerequisites](#prerequisites) • [Run the checks](#run-the-checks) • [Encode a program](#encode-a-program) • [Read next](#read-next)
 
@@ -32,11 +32,11 @@ Normative text is [`docs/spec/ARCHITECTURE.md`](docs/spec/ARCHITECTURE.md) and [
 | G2.1 | Four-region scratchpad, eight banks, four clients | Passed at reduced capacities |
 | G2.2 | Loader and compute controller, 4×4 | 9/9 cocotb |
 | G2.3 | Bias, ReLU, requant | Passed |
-| G2.4 | 2×2, K=3 chain on one scratchpad | Passed. 13×259 flagship not run |
+| G2.4 | 2×2, K=3 chain on one scratchpad | Passed. This is what `make demo-g2` runs |
 | G3.1 | Sequencer, nine opcodes | 10/10 cocotb |
-| G3.2 | AXI-Lite register map | Passed |
-| G3.3 | P04 DMA adapter | Four directed transfers |
-| G3.4 | Integrated top | One 1×1 program, product 6 |
+| G3.2 | AXI-Lite register map and nine counters | Passed. Counters take per-cycle deltas |
+| G3.3 | P04 DMA adapter | Four directed transfers. Sticky faults not run |
+| G3.4 | Integrated top | 1×1 product 6, and the 13×259×11 DMA flagship |
 | G4 | Tiny MLP lowerer | Assembler self-check only. Not run on RTL |
 | G5 | Yosys `synth` of `tpu_top` | 591,540 generic cells at reduced scratchpad sizes. Not 32 KiB, not timing, not place-and-route |
 | G6–G8 | Double buffer, two cores, reproduction | Not started |
@@ -44,7 +44,7 @@ Normative text is [`docs/spec/ARCHITECTURE.md`](docs/spec/ARCHITECTURE.md) and [
 Detail, hashes, and evidence paths are in [`engineering/STATE.md`](engineering/STATE.md). The short version is in [`engineering/ROADMAP.md`](engineering/ROADMAP.md).
 
 > [!WARNING]
-> Performance counters on `tpu_top` are tied to zero. Do not quote a cycle count or a utilization number from this tree. Requant scale is taken from the CSR only when the top drives the vector engine. The sequencer itself still emits a multiplier and shift of zero.
+> The flagship MAC count and enabled-step count matched constants in the test. They were not recounted from PE operand valids. DMA byte counts were checked against a cocotb bus monitor. Requant scale is taken from the CSR when the top drives the vector engine. The sequencer itself still emits a multiplier and shift of zero. Sticky DMA faults and a separate local-memory copy of the 13×259 workload have not been run.
 
 > [!NOTE]
 > The historical G1 evidence directory is keyed by commit `9486571106f193c55e5b9b5ee96b23994b87216c`. That object is not in this git database. [`engineering/evidence/g1/TRACE.md`](engineering/evidence/g1/TRACE.md) records that fact. Later gates do not replace that directory.
@@ -109,24 +109,19 @@ From this directory:
 ```sh
 make smoke
 make formal-pe
+make test-g2
+make test-g3
+make regression
+make verify-manifest
+make demo-g2
+make demo
 ```
 
 `make smoke` checks the generated package, runs the numeric tests, lints the array, then simulates the PE and the 1×1, 4×4, and 8×8 arrays. Each array run is 100 randomized tiles across seeds `20261217`–`20261221`, plus directed cases. `make formal-pe` is a depth-16 bounded model check of `tpu_pe` only. It is not a proof of the array.
 
-Gate simulations, each from this directory:
+`make test-g2` runs memory, compute, vector, and the shared-memory chain. `make test-g3` runs the sequencer, CSR, DMA adapter, and top. `make regression` runs smoke, the PE formal check, and both of those. `make verify-manifest` hashes the tracked source set and checks that `../04-axi-dma-controller` is the pinned commit and is clean.
 
-```sh
-make -C verification/memory
-make -C verification/compute
-make -C verification/vec
-make -C verification/integ
-make -C verification/seq
-make -C verification/csr
-make -C verification/dma
-make -C verification/top
-```
-
-`verification/top` is the integrated program: two DMA loads, a 1×1 MATMUL of bytes 2 and 3, and an accumulator read of 6.
+`make demo-g2` is the 2×2 chain. `make demo` is the top suite: the 1×1 program and the 13×259×11 DMA flagship.
 
 The lowerer self-check does not simulate RTL:
 
@@ -144,7 +139,24 @@ make smoke
 `sim_build/` directories are generated. Copy results out before the next run.
 
 > [!NOTE]
-> Several gate Makefiles pass smaller `R`, `C`, or capacity parameters. A pass there is not a pass of the full 32 KiB memories or of the 13×259 flagship.
+> Several gate Makefiles pass smaller `R`, `C`, or capacity parameters. A pass there is not a pass of the full 32 KiB memories. The 13×259 flagship is only in `make demo`.
+
+## Flagship
+
+`make demo` runs `A[13][259] × W[259][11]` through the assembler, sequencer, real P04 DMA, array, and vector path, then reads the stored outputs back. Two launches on commit `4344102` reported 143 correct outputs each. The CSR values from that simulation:
+
+| Counter | Launch 0 | Launch 1 |
+| --- | ---: | ---: |
+| Busy cycles | 12,462 | 12,466 |
+| Retired instructions | 58 | 58 |
+| MAC count and useful MACs | 37,037 | 37,037 |
+| DMA read bytes | 13,264 | 13,264 |
+| DMA write bytes | 720 | 720 |
+| Enabled array steps | 1,148 | 1,148 |
+| DMA wait | 6,165 | 6,169 |
+| Compute stall | 2,116 | 2,116 |
+
+Useful MACs divided by `1,148 × 64` is 50.41%. That is the analytical array-window figure from those two counts. End-to-end utilization uses the busy-cycle column instead, and the two launches are not the same number. The raw dump is [`engineering/evidence/flagship/verifier/flagship.json`](engineering/evidence/flagship/verifier/flagship.json).
 
 ## Encode a program
 
@@ -172,4 +184,6 @@ validate_program([blob, encode_halt()])
 - [ISA and CSR map](docs/spec/ISA_RUNTIME.md) — instruction fields and the host register file
 - [ADR-0001](docs/adr/0001-os-int8-pipeline.md) — numeric rules and the output-stationary pipeline
 - [ADR-0002](docs/adr/0002-p04-boundary.md) — the read-only DMA boundary
+- [ADR-0011](docs/adr/0011-performance-counters.md) — what each of the nine counters counts
+- [Flagship dump](engineering/evidence/flagship/verifier/flagship.json) — the two CSR readbacks
 - [Yosys stat](engineering/evidence/g5/yosys/stat.txt) — the reduced-capacity cell count the tool printed
